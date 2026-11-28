@@ -5,6 +5,7 @@
 
 public class InstallerDaemon.RepartBackend : InstallerInterface, GLib.Object {
     private const string REPART_SRC = "/opt/repart-target";
+    private const string EXTRAS_SOURCE = "/cdrom/extra/";
     private const string SQUASH_MOUNT = "/mnt/source-image";
 
     private void log_message (InstallerDaemon.LogLevel level, string format, ...) {
@@ -61,21 +62,12 @@ public class InstallerDaemon.RepartBackend : InstallerInterface, GLib.Object {
     }
 
     private string find_install_squashfs () throws GLib.Error {
-        var output = run_capture ({"findmnt", "-rn", "-t", "iso9660,udf", "-o", "TARGET"});
-        foreach (var line in output.split ("\n")) {
-            var target = line.strip ();
-            if (target == "") {
-                continue;
-            }
-
-            var extra = Path.build_filename (target, "extra");
-            var raw_squashfs = find_first_file (extra, ".raw.squashfs");
-            if (raw_squashfs != null) {
-                return raw_squashfs;
-            }
+        var file = find_first_file (EXTRAS_SOURCE, ".raw.squashfs");
+        if (file == null) {
+            throw new GLib.IOError.FAILED ("No .raw.squashfs file found.");
         }
 
-        throw new GLib.IOError.FAILED ("No .raw.squashfs file found.");
+        return file;
     }
 
     private string run_capture (string[] argv) throws GLib.Error {
@@ -230,6 +222,8 @@ public class InstallerDaemon.RepartBackend : InstallerInterface, GLib.Object {
             DirUtils.create_with_parents (SQUASH_MOUNT, 0755);
 
             log_message (InstallerDaemon.LogLevel.INFO, "Created squashfs mount point %s", SQUASH_MOUNT);
+
+            cleanup (squashfs_mounted, keyfile);
 
             // At least one other installer (Calamares) also uses mount terminal command
             run ({"mount", "-t", "squashfs", "-o", "loop,ro", raw_squashfs, SQUASH_MOUNT});
