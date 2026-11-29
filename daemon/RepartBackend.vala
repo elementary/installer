@@ -94,14 +94,24 @@ public class InstallerDaemon.RepartBackend : InstallerInterface, GLib.Object {
     }
 
     public bool has_tpm2 () throws GLib.Error {
+        if (!FileUtils.test ("/dev/tpmrm0", FileTest.EXISTS)) {
+            return false;
+        }
+
         try {
-            var output = run_capture ({"systemd-analyze", "has-tpm2"});
-            var lines = output.split ("\n");
-            return lines.length > 0 && lines[0].strip () == "yes";
+            string tpm_version_major;
+            FileUtils.get_contents ("/sys/class/tpm/tpm0/tpm_version_major", out tpm_version_major);
+
+            if(tpm_version_major.strip () != "2"){
+                log_message (InstallerDaemon.LogLevel.INFO, "Unsupported TPM version %s, requires TPM2", tpm_version_major.strip ());
+                return false;
+            }
         } catch (GLib.Error e) {
             log_message (InstallerDaemon.LogLevel.WARN, "TPM2 check failed: %s", e.message);
             return false;
         }
+
+        return true;
     }
 
     private void set_repart_encryption (string value) throws GLib.Error {
@@ -119,9 +129,12 @@ public class InstallerDaemon.RepartBackend : InstallerInterface, GLib.Object {
             return;
         }
 
-        if (password.length == 0 && has_tpm2 ()) {
-            set_repart_encryption ("tpm2");
-            return;
+        if (password.length == 0) {
+            if (has_tpm2()) {
+                set_repart_encryption ("tpm2");
+                return;
+            }
+            throw new GLib.IOError.FAILED ("No suitable encryption methods where provided");
         }
 
         set_repart_encryption ("key-file");
