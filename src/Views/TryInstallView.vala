@@ -17,7 +17,6 @@
 
 public class Installer.TryInstallView : AbstractInstallerView {
     public signal void custom_step ();
-    public signal void legacy_step ();
 
     construct {
         var type_image = new Gtk.Image.from_icon_name (Application.get_default ().application_id) {
@@ -162,9 +161,9 @@ public class Installer.TryInstallView : AbstractInstallerView {
             }
 
             if (clean_install_button.active) {
-                next_step ();
+                next_step (); // backend = REPART
             } else if (legacy_auto_button.active) {
-                legacy_step ();
+                next_step (); // backend = DISTINST
             } else if (legacy_custom_button.active) {
                 custom_step ();
             }
