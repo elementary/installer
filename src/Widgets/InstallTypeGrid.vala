@@ -49,7 +49,10 @@ public class Installer.InstallTypeButton : Gtk.CheckButton {
 
         var subtitle_label = new Gtk.Label (subtitle) {
             wrap = true,
-            xalign = 0
+            xalign = 0,
+            max_width_chars = 45,
+            width_chars = 30,
+            valign = START
         };
 
         var grid = new Gtk.Grid () {

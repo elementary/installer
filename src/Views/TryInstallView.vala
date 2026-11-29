@@ -48,9 +48,17 @@ public class Installer.TryInstallView : AbstractInstallerView {
             group = no_selection
         };
 
-        var custom_button = new InstallTypeButton (
-            _("Custom Install (Advanced)"),
+        var legacy_auto_button = new InstallTypeButton (
+            _("Classic install"),
             "system-run",
+            _("Install classic edition, update with APT.")
+        ) {
+            group = no_selection
+        };
+
+        var legacy_custom_button = new InstallTypeButton (
+            _("Manually partitioned classic install"),
+            "drive-harddisk",
             _("Create, resize, or otherwise manage partitions manually. This method may lead to data loss.")
         ) {
             group = no_selection
@@ -58,17 +66,28 @@ public class Installer.TryInstallView : AbstractInstallerView {
 
         var type_box = new Gtk.Box (VERTICAL, 6) {
             valign = CENTER,
-            vexpand = true
         };
+
         type_box.append (demo_button);
         type_box.append (clean_install_button);
+
+        var legacy_box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6);
+        legacy_box.append (legacy_auto_button);
+        legacy_box.append (legacy_custom_button);
+
         type_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
-        type_box.append (custom_button);
+
+        var legacy_expander = new Gtk.Expander (_("Legacy Options")) {
+            child = legacy_box
+        };
+
+        type_box.append (legacy_expander);
 
         var type_scrolled = new Gtk.ScrolledWindow () {
             child = type_box,
             hscrollbar_policy = NEVER,
-            propagate_natural_height = true
+            propagate_natural_height = true,
+            vexpand = true
         };
 
         title_area.append (type_image);
@@ -102,8 +121,8 @@ public class Installer.TryInstallView : AbstractInstallerView {
             }
         });
 
-        custom_button.toggled.connect (() => {
-            if (custom_button.active) {
+        legacy_custom_button.toggled.connect (() => {
+            if (legacy_custom_button.active) {
                 next_button.label = _("Custom Install");
                 next_button.sensitive = true;
             }
@@ -114,7 +133,7 @@ public class Installer.TryInstallView : AbstractInstallerView {
                 Utils.demo_mode ();
             } else if (clean_install_button.active) {
                 next_step ();
-            } else if (custom_button.active) {
+            } else if (legacy_custom_button.active) {
                 custom_step ();
             }
         });
