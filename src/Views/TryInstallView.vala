@@ -17,6 +17,7 @@
 
 public class Installer.TryInstallView : AbstractInstallerView {
     public signal void custom_step ();
+    public signal void legacy_step ();
 
     construct {
         var type_image = new Gtk.Image.from_icon_name (Application.get_default ().application_id) {
@@ -107,6 +108,8 @@ public class Installer.TryInstallView : AbstractInstallerView {
         action_box_end.append (back_button);
         action_box_end.append (next_button);
 
+
+
         demo_button.toggled.connect (() => {
             if (demo_button.active) {
                 next_button.label = demo_button.title;
@@ -121,6 +124,13 @@ public class Installer.TryInstallView : AbstractInstallerView {
             }
         });
 
+        legacy_auto_button.toggled.connect (() => {
+            if (legacy_auto_button.active) {
+                next_button.label = _("Classic Install");
+                next_button.sensitive = true;
+            }
+        });
+
         legacy_custom_button.toggled.connect (() => {
             if (legacy_custom_button.active) {
                 next_button.label = _("Custom Install");
@@ -131,8 +141,30 @@ public class Installer.TryInstallView : AbstractInstallerView {
         next_button.clicked.connect (() => {
             if (demo_button.active) {
                 Utils.demo_mode ();
-            } else if (clean_install_button.active) {
+                return;
+            }
+            InstallerDaemon.Backend backend;
+            if (clean_install_button.active) {
+                    backend = InstallerDaemon.Backend.REPART;
+            } else {
+                    backend = InstallerDaemon.Backend.DISTINST;
+            }
+
+            try {
+                if (!Installer.App.test_mode) {
+                    Daemon.get_default ().set_backend (backend);
+                }
+                info ("Set backend to: %s", backend.to_string ());
+            } catch (GLib.Error e) {
+                critical ("Could not set backend to %s", e.message);
+                sensitive = false;
+                return;
+            }
+
+            if (clean_install_button.active) {
                 next_step ();
+            } else if (legacy_auto_button.active) {
+                legacy_step ();
             } else if (legacy_custom_button.active) {
                 custom_step ();
             }

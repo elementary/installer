@@ -141,23 +141,9 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
             };
         });
 
-        try_install_view.next_step.connect (() => load_choice_view ());
+        try_install_view.next_step.connect (() => load_disk_view ());
     }
 
-    private void load_choice_view () {
-        var choice_view = new ChoiceView ();
-        choice_view.next_step.connect (() => {
-            var check_view = load_check_view ();
-            if (check_view == null) {
-                load_disk_view ();
-            } else {
-                check_view.next_step.connect (() => {
-                    load_disk_view ();
-                });
-            };
-        });
-        navigation_view.push (choice_view);
-    }
 
     private void load_disk_view () {
         var disk_view = new DiskView ();
