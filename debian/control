@@ -25,9 +25,8 @@ Architecture: any
 Priority: extra
 Depends: distinst,
          espeak,
+         gala,
          gnome-disk-utility,
-         io.elementary.greeter,
-         io.elementary.wingpanel,
          ${misc:Depends},
          ${shlibs:Depends}
 Recommends: io.elementary.installer-session, io.elementary.onboarding
