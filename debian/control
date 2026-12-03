@@ -25,7 +25,6 @@ Architecture: any
 Priority: extra
 Depends: distinst,
          espeak,
-         gala,
          gnome-disk-utility,
          ${misc:Depends},
          ${shlibs:Depends}
@@ -36,7 +35,9 @@ Description: Distribution installer
 Package: io.elementary.installer-session
 Architecture: all
 Priority: extra
-Depends: io.elementary.installer, lightdm
+Depends: gala,
+         io.elementary.installer,
+         lightdm
 Recommends: elementary-default-settings
 Description: Dedicated installer session
  Launches io.elementary.installer in a dedicated session.
