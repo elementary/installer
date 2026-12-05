@@ -238,6 +238,68 @@ public class InstallerDaemon.DistinstBackend : GLib.Object {
         }
     }
 
+    public void start_install_script (string disk_path) throws GLib.Error {
+        var script_path = "/usr/libexec/elementary-install";
+
+        string[] argv = { script_path, "--disk", disk_path };
+
+        Subprocess subprocess;
+        try {
+            subprocess = new Subprocess.newv (argv, SubprocessFlags.STDOUT_PIPE | SubprocessFlags.STDERR_MERGE);
+        } catch (GLib.Error e) {
+            on_error (InstallerDaemon.Error () { step = InstallerDaemon.Step.PARTITION, err = -1 });
+            throw e;
+        }
+
+        new Thread<void*> ("elementary-install", () => {
+            try {
+                unowned InputStream? stdout_pipe = subprocess.get_stdout_pipe ();
+                if (stdout_pipe != null) {
+                    read_log_lines (stdout_pipe);
+                }
+
+                subprocess.wait ();
+
+                int exit_status = subprocess.get_exit_status ();
+                if (exit_status == 0) {
+                    Idle.add (() => {
+                        on_status (InstallerDaemon.Status () { step = InstallerDaemon.Step.INIT, percent = 100 });
+                        return GLib.Source.REMOVE;
+                    });
+                } else {
+                    Idle.add (() => {
+                        on_error (InstallerDaemon.Error () { step = InstallerDaemon.Step.PARTITION, err = exit_status });
+                        return GLib.Source.REMOVE;
+                    });
+                }
+            } catch (GLib.Error e) {
+                critical ("Failed to run elementary-install: %s", e.message);
+                Idle.add (() => {
+                    on_error (InstallerDaemon.Error () { step = InstallerDaemon.Step.PARTITION, err = -1 });
+                    return GLib.Source.REMOVE;
+                });
+            }
+
+            return null;
+        });
+    }
+
+    private void read_log_lines (InputStream stream) throws GLib.Error {
+        var data_stream = new DataInputStream (stream);
+
+        string? line = null;
+        while ((line = data_stream.read_line (null, null)) != null) {
+            emit_log_message (line);
+        }
+    }
+
+    private void emit_log_message (string message) {
+        Idle.add (() => {
+            on_log_message (InstallerDaemon.LogLevel.INFO, message);
+            return GLib.Source.REMOVE;
+        });
+    }
+
     private string casper_dir () {
         const string CDROM = "/cdrom";
 

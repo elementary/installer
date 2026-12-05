@@ -37,6 +37,7 @@ public class Installer.Daemon {
         public async abstract void install_with_custom_disk_layout (InstallerDaemon.InstallConfig config, InstallerDaemon.Mount[] disk_config, InstallerDaemon.LuksCredentials[] luks) throws GLib.Error;
         public async abstract void set_demo_mode_locale (string locale) throws GLib.Error;
         public async abstract void trigger_demo_mode () throws GLib.Error;
+        public async abstract void start_install_script (string disk_path) throws GLib.Error;
     }
 
     public signal void on_error (InstallerDaemon.Error error);
@@ -143,6 +144,14 @@ public class Installer.Daemon {
         }
 
         yield daemon.trigger_demo_mode ();
+    }
+
+    public async void start_install_script (string disk_path) throws GLib.Error {
+        if (daemon == null) {
+            throw new GLib.IOError.FAILED ("Not connected to installer daemon");
+        }
+
+        yield daemon.start_install_script (disk_path);
     }
 
     private static Daemon? _instance = null;
