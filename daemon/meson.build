@@ -29,6 +29,12 @@ install_data(
 
 install_data('io.elementary.InstallerDaemon.conf', install_dir : get_option('datadir') / 'dbus-1' / 'system.d')
 
+install_data(
+    'elementary-install',
+    install_dir: get_option('libexecdir'),
+    install_mode: 'rwxr-xr-x'
+)
+
 executable(meson.project_name() + '-daemon', vala_files,
            dependencies : daemon_dependencies,
            vala_args : args,
