@@ -239,7 +239,7 @@ public class InstallerDaemon.DistinstBackend : GLib.Object {
     }
 
     public void start_install_script (string disk_path) throws GLib.Error {
-        var script_path = "/usr/libexec/elementary-install";
+        var script_path = "/usr/bin/elementary-install";
 
         string[] argv = { script_path, "--disk", disk_path };
 
