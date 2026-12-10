@@ -31,7 +31,7 @@ install_data('io.elementary.InstallerDaemon.conf', install_dir : get_option('dat
 
 install_data(
     'elementary-install',
-    install_dir: get_option('libexecdir'),
+    install_dir: get_option('bindir'),
     install_mode: 'rwxr-xr-x'
 )
 
