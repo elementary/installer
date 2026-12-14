@@ -17,7 +17,6 @@ fi
 
 echo "Using source image: $raw_squashfs"
 
-<<<<<<< HEAD
 # Parse arguments
 dest_dev="/dev/sda1"
 crypt="off"
@@ -32,43 +31,6 @@ while [ $# -gt 0 ]; do
                 echo "Error: --disk requires a path."
                 exit 1
             fi
-=======
-# Disk selector
-PS3="Select installation disk: "
-
-select selected_disk in $(lsblk -d -n -p -o NAME -e 7,11); do
-    if [[ -n "$selected_disk" ]]; then
-        break
-    fi
-    echo "Invalid selection, try again."
-done
-
-if [ -z "$selected_disk" ]; then
-    echo "Installation aborted: No disk selected."
-    exit 1
-fi
-
-dest_dev=$(echo "$selected_disk" | awk '{print $1}')
-
-# Encryption selector
-PS3="Select encryption method: "
-repart_args=()
-keyfile=""
-
-crypt_options=("off" "passphrase")
-
-# Check if systemd thinks you got a good tpm (only "yes", don't show on "partial" and "no")
-if [ "$(systemd-analyze has-tpm2 2>/dev/null | head -n1)" = "yes" ]; then
-    crypt_options+=("tpm2")
-fi
-
-select crypt in "${crypt_options[@]}"; do
-    case $crypt in
-        tpm2)
-            echo "Selected TPM2 backed encryption."
-            sed -i 's/Encrypt=.*/Encrypt=tpm2/' "$repart_src/40-root.conf"
-            break
->>>>>>> main
             ;;
         --crypt)
             shift
@@ -87,7 +49,6 @@ select crypt in "${crypt_options[@]}"; do
     esac
 done
 
-<<<<<<< HEAD
 echo "Installing to $dest_dev"
 
 # Encryption mode is passed via --crypt (off, passphrase, or tpm2)
@@ -132,8 +93,6 @@ case $crypt in
         ;;
 esac
 
-=======
->>>>>>> main
 # Mount the squashed sysupdate install image
 squash_mount=/mnt/source-image
 mkdir -p "$squash_mount"
