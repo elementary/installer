@@ -18,29 +18,43 @@ fi
 echo "Using source image: $raw_squashfs"
 
 # Parse arguments
-dest_dev="/dev/sda1"
-crypt="off"
+disk=""
+encryption=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --disk)
             shift
-            if [ $# -gt 0 ]; then
-                dest_dev="$1"
-                shift
-            else
-                echo "Error: --disk requires a path."
+            if [ $# -eq 0 ] || [ -z "$1" ]; then
+                echo "Error: --disk requires a device path."
                 exit 1
             fi
-            ;;
-        --crypt)
+            disk="$1"
             shift
-            if [ $# -gt 0 ]; then
-                crypt="$1"
-                shift
-            else
-                echo "Error: --crypt requires a value (off, passphrase, or tpm2)."
+            ;;
+        --disk=*)
+            disk="${1#--disk=}"
+            if [ -z "$disk" ]; then
+                echo "Error: --disk requires a device path."
                 exit 1
             fi
+            shift
+            ;;
+        --encryption)
+            shift
+            if [ $# -eq 0 ] || [ -z "$1" ]; then
+                echo "Error: --encryption requires a method (off, passphrase, or tpm2)."
+                exit 1
+            fi
+            encryption="$1"
+            shift
+            ;;
+        --encryption=*)
+            encryption="${1#--encryption=}"
+            if [ -z "$encryption" ]; then
+                echo "Error: --encryption requires a method (off, passphrase, or tpm2)."
+                exit 1
+            fi
+            shift
             ;;
         *)
             echo "Error: unknown argument: $1"
@@ -49,17 +63,73 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-echo "Installing to $dest_dev"
+# Use the disk passed with --disk, otherwise show the selector
+if [ -n "$disk" ]; then
+    if [ ! -b "$disk" ]; then
+        echo "Error: '$disk' is not a block device."
+        exit 1
+    fi
+    selected_disk="$disk"
+    echo "Using disk: $selected_disk"
+else
+    PS3="Select installation disk: "
 
-# Encryption mode is passed via --crypt (off, passphrase, or tpm2)
+    select selected_disk in $(lsblk -d -n -p -o NAME -e 7,11); do
+        if [[ -n "$selected_disk" ]]; then
+            break
+        fi
+        echo "Invalid selection, try again."
+    done
+
+    if [ -z "$selected_disk" ]; then
+        echo "Installation aborted: No disk selected."
+        exit 1
+    fi
+fi
+
+dest_dev=$(echo "$selected_disk" | awk '{print $1}')
+
+# Use the encryption method passed with --encryption, otherwise show the selector
 repart_args=()
 keyfile=""
 
+crypt_options=("off" "passphrase")
+
+# Check if systemd thinks you got a good tpm (only "yes", don't show on "partial" and "no")
+if [ "$(systemd-analyze has-tpm2 2>/dev/null | head -n1)" = "yes" ]; then
+    crypt_options+=("tpm2")
+fi
+
+if [ -n "$encryption" ]; then
+    case " ${crypt_options[*]} " in
+        *" $encryption "*)
+            ;;
+        *)
+            echo "Error: invalid or unavailable encryption method: $encryption"
+            echo "Available methods: ${crypt_options[*]}"
+            exit 1
+            ;;
+    esac
+    crypt="$encryption"
+    echo "Using encryption method: $crypt"
+else
+    PS3="Select encryption method: "
+
+    select crypt in "${crypt_options[@]}"; do
+        if [[ -n "$crypt" ]]; then
+            break
+        fi
+        echo "Invalid selection, try again."
+    done
+
+    if [ -z "$crypt" ]; then
+        echo "Installation aborted: No encryption method selected."
+        exit 1
+    fi
+fi
+
 case $crypt in
     tpm2)
-        if [ "$(systemd-analyze has-tpm2 2>/dev/null | head -n1)" != "yes" ]; then
-            echo "Warning: systemd reports no TPM2 device (has-tpm2 != yes)."
-        fi
         echo "Selected TPM2 backed encryption."
         sed -i 's/Encrypt=.*/Encrypt=tpm2/' "$repart_src/40-root.conf"
         ;;
@@ -86,10 +156,6 @@ case $crypt in
     off)
         echo "Encryption disabled."
         sed -i 's/Encrypt=.*/Encrypt=off/' "$repart_src/40-root.conf"
-        ;;
-    *)
-        echo "Error: invalid --crypt value '$crypt' (expected off, passphrase, or tpm2)."
-        exit 1
         ;;
 esac
 
