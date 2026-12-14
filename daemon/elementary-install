@@ -18,7 +18,7 @@ fi
 echo "Using source image: $raw_squashfs"
 
 # Disk selector
-PS3="Select installation disk (ALL DATA WILL BE LOST): "
+PS3="Select installation disk: "
 
 select selected_disk in $(lsblk -d -n -p -o NAME -e 7,11); do
     if [[ -n "$selected_disk" ]]; then
@@ -85,17 +85,6 @@ select crypt in "${crypt_options[@]}"; do
     esac
 done
 
-echo "$dest_dev selected for repartitioning..."
-echo "Wiping drive in 3s ..."
-sleep 1
-echo "Wiping drive in 2s ..."
-sleep 1
-echo "Wiping drive in 1s ..."
-sleep 1
-
-# Wipe disk
-/usr/sbin/wipefs -a "$dest_dev"
-
 # Mount the squashed sysupdate install image
 squash_mount=/mnt/source-image
 mkdir -p "$squash_mount"
@@ -127,7 +116,7 @@ systemd-repart \
     --copy-from="$raw_src" \
     --definitions="$repart_src/" \
     --dry-run=no \
-    --empty=force \
+    --empty=allow \
     "${repart_args[@]}" \
     "$dest_dev"
 
