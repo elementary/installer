@@ -17,19 +17,56 @@ fi
 
 echo "Using source image: $raw_squashfs"
 
-# Disk selector
-PS3="Select installation disk: "
-
-select selected_disk in $(lsblk -d -n -p -o NAME -e 7,11); do
-    if [[ -n "$selected_disk" ]]; then
-        break
-    fi
-    echo "Invalid selection, try again."
+# Parse arguments
+disk=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --disk)
+            shift
+            if [ $# -eq 0 ] || [ -z "$1" ]; then
+                echo "Error: --disk requires a device path."
+                exit 1
+            fi
+            disk="$1"
+            shift
+            ;;
+        --disk=*)
+            disk="${1#--disk=}"
+            if [ -z "$disk" ]; then
+                echo "Error: --disk requires a device path."
+                exit 1
+            fi
+            shift
+            ;;
+        *)
+            echo "Error: unknown argument: $1"
+            exit 1
+            ;;
+    esac
 done
 
-if [ -z "$selected_disk" ]; then
-    echo "Installation aborted: No disk selected."
-    exit 1
+# Use the disk passed with --disk, otherwise show the selector
+if [ -n "$disk" ]; then
+    if [ ! -b "$disk" ]; then
+        echo "Error: '$disk' is not a block device."
+        exit 1
+    fi
+    selected_disk="$disk"
+    echo "Using disk: $selected_disk"
+else
+    PS3="Select installation disk: "
+
+    select selected_disk in $(lsblk -d -n -p -o NAME -e 7,11); do
+        if [[ -n "$selected_disk" ]]; then
+            break
+        fi
+        echo "Invalid selection, try again."
+    done
+
+    if [ -z "$selected_disk" ]; then
+        echo "Installation aborted: No disk selected."
+        exit 1
+    fi
 fi
 
 dest_dev=$(echo "$selected_disk" | awk '{print $1}')
