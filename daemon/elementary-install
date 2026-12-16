@@ -190,6 +190,7 @@ systemd-repart \
     --copy-from="$raw_src" \
     --definitions="$repart_src/" \
     --dry-run=no \
+    --discard=no \
     --empty=allow \
     "${repart_args[@]}" \
     "$dest_dev"
