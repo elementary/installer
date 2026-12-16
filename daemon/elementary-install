@@ -19,6 +19,7 @@ echo "Using source image: $raw_squashfs"
 
 # Parse arguments
 disk=""
+encryption=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --disk)
@@ -34,6 +35,23 @@ while [ $# -gt 0 ]; do
             disk="${1#--disk=}"
             if [ -z "$disk" ]; then
                 echo "Error: --disk requires a device path."
+                exit 1
+            fi
+            shift
+            ;;
+        --encryption)
+            shift
+            if [ $# -eq 0 ] || [ -z "$1" ]; then
+                echo "Error: --encryption requires a method (off, passphrase, or tpm2)."
+                exit 1
+            fi
+            encryption="$1"
+            shift
+            ;;
+        --encryption=*)
+            encryption="${1#--encryption=}"
+            if [ -z "$encryption" ]; then
+                echo "Error: --encryption requires a method (off, passphrase, or tpm2)."
                 exit 1
             fi
             shift
@@ -71,8 +89,7 @@ fi
 
 dest_dev=$(echo "$selected_disk" | awk '{print $1}')
 
-# Encryption selector
-PS3="Select encryption method: "
+# Use the encryption method passed with --encryption, otherwise show the selector
 repart_args=()
 keyfile=""
 
@@ -83,44 +100,64 @@ if [ "$(systemd-analyze has-tpm2 2>/dev/null | head -n1)" = "yes" ]; then
     crypt_options+=("tpm2")
 fi
 
-select crypt in "${crypt_options[@]}"; do
-    case $crypt in
-        tpm2)
-            echo "Selected TPM2 backed encryption."
-            sed -i 's/Encrypt=.*/Encrypt=tpm2/' "$repart_src/40-root.conf"
-            break
-            ;;
-        passphrase)
-            echo "Selected passphrase encryption."
-            sed -i 's/Encrypt=.*/Encrypt=key-file/' "$repart_src/40-root.conf"
-            keyfile=$(mktemp)
-            chmod 600 "$keyfile"
-
-            while true; do
-                IFS= read -rs -p "Enter encryption passphrase: " pass1; echo
-                IFS= read -rs -p "Confirm passphrase: " pass2; echo
-                if [ -n "$pass1" ] && [ "$pass1" = "$pass2" ]; then
-                    printf '%s' "$pass1" > "$keyfile"
-                    unset pass1 pass2
-                    break
-                fi
-                echo "Passphrases didn't match or were empty, try again."
-                unset pass1 pass2
-            done
-
-            repart_args+=(--key-file="$keyfile")
-            break
-            ;;
-        off)
-            echo "Encryption disabled."
-            sed -i 's/Encrypt=.*/Encrypt=off/' "$repart_src/40-root.conf"
-            break
+if [ -n "$encryption" ]; then
+    case " ${crypt_options[*]} " in
+        *" $encryption "*)
             ;;
         *)
-            echo "Invalid selection, try again."
+            echo "Error: invalid or unavailable encryption method: $encryption"
+            echo "Available methods: ${crypt_options[*]}"
+            exit 1
             ;;
     esac
-done
+    crypt="$encryption"
+    echo "Using encryption method: $crypt"
+else
+    PS3="Select encryption method: "
+
+    select crypt in "${crypt_options[@]}"; do
+        if [[ -n "$crypt" ]]; then
+            break
+        fi
+        echo "Invalid selection, try again."
+    done
+
+    if [ -z "$crypt" ]; then
+        echo "Installation aborted: No encryption method selected."
+        exit 1
+    fi
+fi
+
+case $crypt in
+    tpm2)
+        echo "Selected TPM2 backed encryption."
+        sed -i 's/Encrypt=.*/Encrypt=tpm2/' "$repart_src/40-root.conf"
+        ;;
+    passphrase)
+        echo "Selected passphrase encryption."
+        sed -i 's/Encrypt=.*/Encrypt=key-file/' "$repart_src/40-root.conf"
+        keyfile=$(mktemp)
+        chmod 600 "$keyfile"
+
+        while true; do
+            IFS= read -rs -p "Enter encryption passphrase: " pass1; echo
+            IFS= read -rs -p "Confirm passphrase: " pass2; echo
+            if [ -n "$pass1" ] && [ "$pass1" = "$pass2" ]; then
+                printf '%s' "$pass1" > "$keyfile"
+                unset pass1 pass2
+                break
+            fi
+            echo "Passphrases didn't match or were empty, try again."
+            unset pass1 pass2
+        done
+
+        repart_args+=(--key-file="$keyfile")
+        ;;
+    off)
+        echo "Encryption disabled."
+        sed -i 's/Encrypt=.*/Encrypt=off/' "$repart_src/40-root.conf"
+        ;;
+esac
 
 # Mount the squashed sysupdate install image
 squash_mount=/mnt/source-image
@@ -153,6 +190,7 @@ systemd-repart \
     --copy-from="$raw_src" \
     --definitions="$repart_src/" \
     --dry-run=no \
+    --discard=no \
     --empty=allow \
     "${repart_args[@]}" \
     "$dest_dev"
