@@ -112,6 +112,9 @@ if [ -n "$encryption" ]; then
     esac
     crypt="$encryption"
     echo "Using encryption method: $crypt"
+elif [ ! -t 0 ] || [ ! -t 1 ]; then
+    crypt="off"
+    echo "No encryption method specified, disabling encryption."
 else
     PS3="Select encryption method: "
 
@@ -139,17 +142,27 @@ case $crypt in
         keyfile=$(mktemp)
         chmod 600 "$keyfile"
 
-        while true; do
-            IFS= read -rs -p "Enter encryption passphrase: " pass1; echo
-            IFS= read -rs -p "Confirm passphrase: " pass2; echo
-            if [ -n "$pass1" ] && [ "$pass1" = "$pass2" ]; then
-                printf '%s' "$pass1" > "$keyfile"
-                unset pass1 pass2
-                break
+        if [ ! -t 0 ]; then
+            if ! IFS= read -r pass1 || [ -z "$pass1" ]; then
+                echo "Error: no passphrase provided on stdin."
+                rm -f "$keyfile"
+                exit 1
             fi
-            echo "Passphrases didn't match or were empty, try again."
-            unset pass1 pass2
-        done
+            printf '%s' "$pass1" > "$keyfile"
+            unset pass1
+        else
+            while true; do
+                IFS= read -rs -p "Enter encryption passphrase: " pass1; echo
+                IFS= read -rs -p "Confirm passphrase: " pass2; echo
+                if [ -n "$pass1" ] && [ "$pass1" = "$pass2" ]; then
+                    printf '%s' "$pass1" > "$keyfile"
+                    unset pass1 pass2
+                    break
+                fi
+                echo "Passphrases didn't match or were empty, try again."
+                unset pass1 pass2
+            done
+        fi
 
         repart_args+=(--key-file="$keyfile")
         ;;
