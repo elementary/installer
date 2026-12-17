@@ -10,12 +10,10 @@ namespace InstallerDaemon.Application {
 
 private static GLib.MainLoop loop;
 
-private const string INSTALLER_OBJECT_PATH = "/io/elementary/InstallerDaemon";
-
 private void on_bus_acquired (GLib.DBusConnection connection, string name) {
     try {
-        connection.register_object (INSTALLER_OBJECT_PATH, new InstallerDaemon.DistinstBackend ());
-        connection.register_object (INSTALLER_OBJECT_PATH, new InstallerDaemon.RepartBackend ());
+        connection.register_object ("/io/elementary/InstallerDaemon", new InstallerDaemon.DistinstBackend ());
+        connection.register_object ("/io/elementary/InstallerDaemon", new InstallerDaemon.RepartBackend ());
     } catch (GLib.Error e) {
         critical ("Unable to register the object: %s", e.message);
     }
