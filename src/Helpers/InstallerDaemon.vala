@@ -55,12 +55,10 @@ public class Installer.Daemon {
     private InstallerInterface daemon;
     private RepartInterface repart;
 
-    private const string OBJECT_PATH = "/io/elementary/InstallerDaemon";
-
     private Daemon () {
         try {
-            daemon = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", OBJECT_PATH);
-            repart = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", OBJECT_PATH);
+            daemon = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", "/io/elementary/InstallerDaemon");
+            repart = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", "/io/elementary/InstallerDaemon");
         } catch (Error e) {
             critical ("Unable to connect to daemon: %s", e.message);
             return;
