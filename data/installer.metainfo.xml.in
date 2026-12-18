@@ -56,6 +56,22 @@
   <update_contact>contact_at_elementary.io</update_contact>
 
   <releases>
+    <release version="9.0.0" date="2026-12-07" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/installer/issues/620">Installer shows incorrect partition sizes, cannot install due to perceived ESP partition size</issue>
+        <issue url="https://github.com/elementary/installer/issues/644">Can't install elementary os 6 on a 4k native ssd</issue>
+        <issue url="https://github.com/elementary/installer/issues/689">Use Wayland for installer session</issue>
+        <issue url="https://github.com/elementary/installer/issues/925">Autostart using systemd instead of gnome-session</issue>
+        <issue url="https://github.com/elementary/installer/discussions/952">Installation stuck on disk partitioning</issue>
+      </issues>
+    </release>
+
     <release version="8.1.3" date="2025-11-20" urgency="medium">
       <description>
         <p>Improvements:</p>
