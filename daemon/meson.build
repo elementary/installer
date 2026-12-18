@@ -1,5 +1,6 @@
 vala_files = [
     'Daemon.vala',
+    'RepartBackend.vala',
     common_files
 ]
 
