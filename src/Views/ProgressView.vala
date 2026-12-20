@@ -120,6 +120,30 @@ public class ProgressView : Adw.NavigationPage {
         }
     }
 
+    public async void start_image_installation () {
+        unowned LogHelper log_helper = LogHelper.get_default ();
+        unowned Installer.Daemon daemon = Installer.Daemon.get_default ();
+        daemon.on_error.connect (installation_error_callback);
+        daemon.on_status.connect (installation_status_callback);
+        daemon.on_log_message.connect (log_helper.log_func);
+
+        unowned Configuration current_config = Configuration.get_default ();
+
+        // The repart backend takes an encryption method instead of the boolean used by distinst
+        var encryption_method = current_config.encryption_password != null ? "passphrase" : "off";
+
+        try {
+            yield daemon.start_install_script (
+                current_config.disk,
+                encryption_method,
+                current_config.encryption_password ?? ""
+            );
+        } catch (Error e) {
+            log_helper.log_func (InstallerDaemon.LogLevel.ERROR, e.message);
+            on_error ();
+        }
+    }
+
     public async void real_installation () {
         unowned LogHelper log_helper = LogHelper.get_default ();
         unowned Installer.Daemon daemon = Installer.Daemon.get_default ();

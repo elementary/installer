@@ -17,6 +17,7 @@
 
 public class Installer.TryInstallView : AbstractInstallerView {
     public signal void custom_step ();
+    public signal void image_step ();
 
     construct {
         var type_image = new Gtk.Image.from_icon_name (Application.get_default ().application_id) {
@@ -56,6 +57,14 @@ public class Installer.TryInstallView : AbstractInstallerView {
             group = no_selection
         };
 
+        var image_button = new InstallTypeButton (
+            _("Image Mode"),
+            "drive-harddisk",
+            _("Erase the selected disk and install a prebuilt system image using systemd-repart. This experimental mode does not support custom partitions or additional drivers.")
+        ) {
+            group = no_selection
+        };
+
         var type_box = new Gtk.Box (VERTICAL, 6) {
             valign = CENTER,
             vexpand = true
@@ -64,6 +73,7 @@ public class Installer.TryInstallView : AbstractInstallerView {
         type_box.append (clean_install_button);
         type_box.append (new Gtk.Separator (Gtk.Orientation.HORIZONTAL));
         type_box.append (custom_button);
+        type_box.append (image_button);
 
         var type_scrolled = new Gtk.ScrolledWindow () {
             child = type_box,
@@ -109,6 +119,13 @@ public class Installer.TryInstallView : AbstractInstallerView {
             }
         });
 
+        image_button.toggled.connect (() => {
+            if (image_button.active) {
+                next_button.label = image_button.title;
+                next_button.sensitive = true;
+            }
+        });
+
         next_button.clicked.connect (() => {
             if (demo_button.active) {
                 Utils.demo_mode ();
@@ -116,6 +133,8 @@ public class Installer.TryInstallView : AbstractInstallerView {
                 next_step ();
             } else if (custom_button.active) {
                 custom_step ();
+            } else if (image_button.active) {
+                image_step ();
             }
         });
     }

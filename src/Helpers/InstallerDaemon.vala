@@ -39,25 +39,41 @@ public class Installer.Daemon {
         public async abstract void trigger_demo_mode () throws GLib.Error;
     }
 
+    [DBus (name = "io.elementary.InstallerDaemon.Repart")]
+    private interface RepartInterface : GLib.DBusProxy {
+        public signal void on_error (InstallerDaemon.Error error);
+        public signal void on_status (InstallerDaemon.Status status);
+        public signal void on_log_message (InstallerDaemon.LogLevel level, string message);
+
+        public async abstract void start_install_script (string disk_path, string encryption_method, string encryption_password) throws GLib.Error;
+    }
+
     public signal void on_error (InstallerDaemon.Error error);
     public signal void on_status (InstallerDaemon.Status status);
     public signal void on_log_message (InstallerDaemon.LogLevel level, string message);
 
     private InstallerInterface daemon;
+    private RepartInterface repart;
 
     private Daemon () {
         try {
             daemon = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", "/io/elementary/InstallerDaemon");
+            repart = Bus.get_proxy_sync (BusType.SYSTEM, "io.elementary.InstallerDaemon", "/io/elementary/InstallerDaemon");
         } catch (Error e) {
             critical ("Unable to connect to daemon: %s", e.message);
             return;
         }
 
         daemon.g_default_timeout = DBUS_TIMEOUT_MSEC;
+        repart.g_default_timeout = DBUS_TIMEOUT_MSEC;
 
         daemon.on_error.connect ((error) => on_error (error));
         daemon.on_status.connect ((status) => on_status (status));
         daemon.on_log_message.connect ((level, message) => on_log_message (level, message));
+
+        repart.on_error.connect ((error) => on_error (error));
+        repart.on_status.connect ((status) => on_status (status));
+        repart.on_log_message.connect ((level, message) => on_log_message (level, message));
     }
 
     public InstallerDaemon.PartitionTable bootloader_detect () {
@@ -143,6 +159,14 @@ public class Installer.Daemon {
         }
 
         yield daemon.trigger_demo_mode ();
+    }
+
+    public async void start_install_script (string disk_path, string encryption_method = "off", string encryption_password = "") throws GLib.Error {
+        if (repart == null) {
+            throw new GLib.IOError.FAILED ("Not connected to installer daemon");
+        }
+
+        yield repart.start_install_script (disk_path, encryption_method, encryption_password);
     }
 
     private static Daemon? _instance = null;

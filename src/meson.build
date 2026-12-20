@@ -16,6 +16,7 @@ vala_files = [
     'Views/DriversView.vala',
     'Views/EncryptView.vala',
     'Views/ErrorView.vala',
+    'Views/ImageConfirmView.vala',
     'Views/KeyboardLayoutView.vala',
     'Views/LanguageView.vala',
     'Views/PartitioningView.vala',

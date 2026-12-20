@@ -16,6 +16,8 @@
  */
 
  public class DriversView : AbstractInstallerView {
+    public signal void image_install_step ();
+
     construct {
         var image = new Gtk.Image.from_icon_name ("application-x-firmware") {
             pixel_size = 128
@@ -78,7 +80,11 @@
         next_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
         next_button.clicked.connect (() => next_step ());
 
+        var image_install_button = new Gtk.Button.with_label (_("Install from Image"));
+        image_install_button.clicked.connect (() => image_install_step ());
+
         action_box_end.append (back_button);
+        action_box_end.append (image_install_button);
         action_box_end.append (next_button);
 
         drivers_check.toggled.connect (() => {

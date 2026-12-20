@@ -127,14 +127,25 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
                 });
             };
         });
+
+        try_install_view.image_step.connect (() => {
+            var check_view = load_check_view ();
+            if (check_view == null) {
+                load_disk_view (true);
+            } else {
+                check_view.next_step.connect (() => {
+                    load_disk_view (true);
+                });
+            };
+        });
     }
 
-    private void load_disk_view () {
+    private void load_disk_view (bool image_mode = false) {
         var disk_view = new DiskView ();
         navigation_view.push (disk_view);
 
         disk_view.load.begin ();
-        disk_view.next_step.connect (() => load_encrypt_view ());
+        disk_view.next_step.connect (() => load_encrypt_view (image_mode));
     }
 
     private Installer.CheckView? load_check_view () {
@@ -156,11 +167,24 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
         return null;
     }
 
-    private void load_encrypt_view () {
+    private void load_encrypt_view (bool image_mode = false) {
         var encrypt_view = new EncryptView ();
-        encrypt_view.next_step.connect (load_drivers_view);
+        encrypt_view.next_step.connect (() => {
+            if (image_mode) {
+                load_image_confirm_view ();
+            } else {
+                load_drivers_view ();
+            }
+        });
 
         navigation_view.push (encrypt_view);
+    }
+
+    private void load_image_confirm_view () {
+        var confirm_view = new ImageConfirmView ();
+        confirm_view.next_step.connect (() => load_progress_view (true));
+
+        navigation_view.push (confirm_view);
     }
 
     private void load_partitioning_view () {
@@ -182,7 +206,7 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
         navigation_view.push (drivers_view);
     }
 
-    private void load_progress_view () {
+    private void load_progress_view (bool image = false) {
         var progress_view = new ProgressView ();
 
         progress_view.on_success.connect (() => {
@@ -203,7 +227,11 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
         });
 
         navigation_view.push (progress_view);
-        progress_view.start_installation ();
+        if (image) {
+            progress_view.start_image_installation.begin ();
+        } else {
+            progress_view.start_installation ();
+        }
     }
 
     private void load_error_view (string log) {
