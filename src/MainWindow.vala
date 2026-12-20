@@ -178,11 +178,12 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
     private void load_drivers_view () {
         var drivers_view = new DriversView ();
         drivers_view.next_step.connect (() => load_progress_view ());
+        drivers_view.image_install_step.connect (() => load_progress_view (true));
 
         navigation_view.push (drivers_view);
     }
 
-    private void load_progress_view () {
+    private void load_progress_view (bool image = false) {
         var progress_view = new ProgressView ();
 
         progress_view.on_success.connect (() => {
@@ -203,7 +204,11 @@ public class Installer.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exten
         });
 
         navigation_view.push (progress_view);
-        progress_view.start_installation ();
+        if (image) {
+            progress_view.start_image_installation.begin ();
+        } else {
+            progress_view.start_installation ();
+        }
     }
 
     private void load_error_view (string log) {
