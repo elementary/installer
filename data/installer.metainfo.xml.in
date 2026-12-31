@@ -2,6 +2,7 @@
 <!-- Copyright 2021 elementary, Inc. <contact@elementary.io> -->
 <component type="desktop-application">
   <id>io.elementary.installer</id>
+  <launchable type="desktop-id">io.elementary.installer.desktop</launchable>
   <translation type="gettext">io.elementary.installer</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0</project_license>
