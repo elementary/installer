@@ -1,7 +1,7 @@
 Source: io.elementary.installer
 Section: utils
 Maintainer: elementary <builds@elementary.io>
-Build-Depends: debhelper (>= 9),
+Build-Depends: debhelper-compat (= 13),
                desktop-file-utils,
                gettext,
                libadwaita-1-dev,
