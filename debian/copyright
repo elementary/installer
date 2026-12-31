@@ -2,7 +2,7 @@ Format: http://dep.debian.net/deps/dep5
 Upstream-Name: io.elementary.installer
 Source: https://github.com/elementary/installer
 
-Files: src/* debian/*
+Files: *
 Copyright: 2017 Cody Garver <cody@elementary.io>
 License: GPL-3.0+
 
