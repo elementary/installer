@@ -22,7 +22,7 @@ Homepage: https://github.com/elementary/installer
 
 Package: io.elementary.installer
 Architecture: any
-Priority: extra
+Priority: optional
 Depends: distinst,
          espeak,
          gnome-disk-utility,
@@ -34,7 +34,7 @@ Description: Distribution installer
 
 Package: io.elementary.installer-session
 Architecture: all
-Priority: extra
+Priority: optional
 Depends: gala,
          io.elementary.installer,
          lightdm,
