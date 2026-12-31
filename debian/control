@@ -38,8 +38,7 @@ Priority: extra
 Depends: gala,
          io.elementary.installer,
          lightdm,
-         ${misc:Depends},
-         ${shlibs:Depends}
+         ${misc:Depends}
 Recommends: elementary-default-settings
 Description: Dedicated installer session
  Launches io.elementary.installer in a dedicated session.
