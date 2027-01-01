@@ -101,16 +101,8 @@ public class Installer.CheckView : AbstractInstallerView {
             minimum_specs = false;
         }
 
-        var apt_sources = File.new_for_path ("/etc/apt/sources.list.d/elementary.list");
-        try {
-            var @is = apt_sources.read ();
-            var dis = new DataInputStream (@is);
-
-            if ("daily" in dis.read_line () || Installer.App.test_mode) {
-                message_box.append (beta_view);
-            }
-        } catch (Error e) {
-            critical ("Couldn't read apt sources: %s", e.message);
+        if (get_is_early_access () || Installer.App.test_mode) {
+            message_box.append (beta_view);
         }
 
         if (get_vm () || Installer.App.test_mode) {
@@ -173,6 +165,21 @@ public class Installer.CheckView : AbstractInstallerView {
         }
 
         return false;
+    }
+
+    private static bool get_is_early_access () {
+        /*
+         * Check for the VERSION field of /etc/os-release.
+         * on pre-release builds it results like "9 Early Access",
+         * otherwise like "8.1".
+         */
+        string? os_version = Environment.get_os_info (OsInfoKey.VERSION);
+        if (os_version == null) {
+            warning ("Failed to get VERSION info, assuming not on Early Access.");
+            return false;
+        }
+
+        return ("Early Access" in os_version);
     }
 
     private class CheckView : Gtk.Grid {
