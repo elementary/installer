@@ -27,12 +27,11 @@ public class KeyboardLayoutView : AbstractInstallerView {
             valign = Gtk.Align.END
         };
 
-        input_variant_widget = new VariantWidget ();
+        input_variant_widget = new VariantWidget (_("Input Language"));
 
         title = _("Select Keyboard Layout");
 
         var title_label = new Gtk.Label (title) {
-            mnemonic_widget = input_variant_widget.main_listbox,
             valign = Gtk.Align.START
         };
 
@@ -59,7 +58,7 @@ public class KeyboardLayoutView : AbstractInstallerView {
         var next_button = new Gtk.Button.with_label (_("Select")) {
             sensitive = false
         };
-        next_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        next_button.add_css_class (Granite.CssClass.SUGGESTED);
 
         action_box_end.append (back_button);
         action_box_end.append (next_button);
@@ -107,7 +106,7 @@ public class KeyboardLayoutView : AbstractInstallerView {
 
             input_variant_widget.variant_listbox.select_row (input_variant_widget.variant_listbox.get_row_at_index (0));
 
-            input_variant_widget.show_variants (_("Input Language"), layout.display_name);
+            input_variant_widget.show_variants (layout.display_name);
         });
 
         input_variant_widget.variant_listbox.row_selected.connect (() => {
@@ -201,15 +200,14 @@ public class KeyboardLayoutView : AbstractInstallerView {
                 layout_description = _("%s…").printf (layout_description);
             }
 
-            var label = new Gtk.Label (layout_description) {
-                ellipsize = Pango.EllipsizeMode.END,
+            var label = new Granite.HeaderLabel (layout_description) {
+                ellipsize = END,
                 margin_top = 6,
                 margin_end = 6,
                 margin_bottom = 6,
                 margin_start = 6,
-                xalign = 0
+                size = H3
             };
-            label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
 
             child = label;
         }
@@ -223,15 +221,14 @@ public class KeyboardLayoutView : AbstractInstallerView {
         }
 
         construct {
-            var label = new Gtk.Label (variant.display_name) {
-                ellipsize = Pango.EllipsizeMode.END,
+            var label = new Granite.HeaderLabel (variant.display_name) {
+                ellipsize = END,
                 margin_top = 6,
                 margin_end = 6,
                 margin_bottom = 6,
                 margin_start = 6,
-                xalign = 0
+                size = H3
             };
-            label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
 
             child = label;
         }

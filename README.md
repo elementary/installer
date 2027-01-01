@@ -1,8 +1,6 @@
 # Installer
 [![Translation status](https://l10n.elementary.io/widgets/installer/-/svg-badge.svg)](https://l10n.elementary.io/projects/installer/?utm_source=widget)
 
-> Note: this is the installer for elementary OS 6 and newer. For the elementary OS 5.1 and older installer, see [Ubiquity](https://wiki.ubuntu.com/Ubiquity).
-
 ![Screenshot](data/screenshot-progress.png?raw=true)
 
 An installer for open-source operating systems. See the [wiki](https://github.com/elementary/installer/wiki) for goals, design spec, user flow, and details about each step.
@@ -16,14 +14,15 @@ You'll need the following dependencies:
  - gettext
  - gparted
  - libgnomekbd-dev
- - libgranite-7-dev >=7.4.0
- - libgtk-4-dev
+ - libgranite-7-dev >=7.7.0
+ - libgtk-4-dev >=4.14
  - libgee-0.8-dev
  - libadwaita-1-dev >=1.4.0
  - libjson-glib-dev
+ - libpantheon-wayland-1-dev
  - libpwquality-dev
- - libxml2-dev
- - libxml2-utils
+ - libsystemd-dev
+ - libxkbregistry-dev
  - [distinst](https://github.com/pop-os/distinst/)
  - valac
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
 "PO-Revision-Date: 2022-04-20 09:20+0000\n"
 "Last-Translator: David Hewitt <davidmhewitt@gmail.com>\n"
 "Language-Team: English (Canada) <https://l10n.elementary.io/projects/"
@@ -15,26 +15,22 @@ msgstr ""
 "X-Generator: Weblate 4.4.2\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "Connect to a Power Source"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr ""
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "Install %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
 msgstr ""
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "Connect to a Power Source"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -48,7 +44,7 @@ msgstr "Test mode reboot"
 msgid "Test mode switch user"
 msgstr "Test mode switch user"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -98,25 +94,25 @@ msgstr "Your Device May Be Too Slow"
 msgid "This may cause it to run slowly or freeze."
 msgstr ""
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 #, fuzzy
 #| msgid "Install %s"
 msgid "Install Anyway"
 msgstr "Install %s"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "Recommended:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "Your Device:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "Processor:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "Memory:"
 
@@ -176,9 +172,8 @@ msgid ""
 "respective licenses and terms of use."
 msgstr ""
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "Back"
 
@@ -186,25 +181,19 @@ msgstr "Back"
 msgid "Erase and Install"
 msgstr "Erase and Install"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 #, fuzzy
 #| msgid "Don't Encrypt"
 msgid "Don’t Encrypt"
 msgstr "Don't Encrypt"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 #, fuzzy
 #| msgid "Drive Encryption"
 msgid "Enable Drive Encryption"
 msgstr "Drive Encryption"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 #, fuzzy
 #| msgid ""
 #| "Encrypting this drive protects data from being read by others with "
@@ -216,54 +205,79 @@ msgstr ""
 "Encrypting this drive protects data from being read by others with physical "
 "access to this device."
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
 #, fuzzy
 #| msgid ""
 #| "The encryption password will be required each time you turn on this "
 #| "device or restart."
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
 "The encryption password will be required each time you turn on this device "
 "or restart."
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
 msgstr ""
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+#, fuzzy
+#| msgid "Choose Encryption Password"
+msgid "Encryption Password"
+msgstr "Choose Encryption Password"
+
+#: src/Views/EncryptView.vala:91
+#, fuzzy
+#| msgid ""
+#| "If you forget the encryption password, <b>you will not be able to recover "
+#| "data.</b> This is a unique password for this device, not the password for "
+#| "your user account."
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
+"A unique password for this device, not the password for your user account."
 msgstr ""
 "If you forget the encryption password, <b>you will not be able to recover "
 "data.</b> This is a unique password for this device, not the password for "
 "your user account."
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "Choose Encryption Password"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "Confirm Password"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "Choose Password"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 #, fuzzy
 #| msgid "Choose Encryption Password"
 msgid "Set Encryption Password"
 msgstr "Choose Encryption Password"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+#, fuzzy
+#| msgid "Set Password"
+msgid "Acceptable password"
+msgstr "Set Password"
+
+#: src/Views/EncryptView.vala:206
+#, fuzzy
+#| msgid "Choose Password"
+msgid "Good password"
+msgstr "Choose Password"
+
+#: src/Views/EncryptView.vala:208
+#, fuzzy
+#| msgid "Set Password"
+msgid "Great password"
+msgstr "Set Password"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
+msgstr "Passwords do not match"
+
+#: src/Views/EncryptView.vala:235
+#, fuzzy
+#| msgid "Passwords do not match"
+msgid "Passwords match"
 msgstr "Passwords do not match"
 
 #: src/Views/ErrorView.vala:31
@@ -304,7 +318,7 @@ msgstr "• Restart your device to boot from another drive"
 msgid "Details"
 msgstr ""
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "Restart Device"
 
@@ -316,37 +330,37 @@ msgstr "Try Demo Mode"
 msgid "Try Installing Again"
 msgstr "Try Installing Again"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "Input Language"
+
 #: src/Views/KeyboardLayoutView.vala:32
 #, fuzzy
 #| msgid "Keyboard Layout"
 msgid "Select Keyboard Layout"
 msgstr "Keyboard Layout"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "Type to test your layout"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "Show keyboard layout"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "Select"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "Input Language"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "Languages"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "Select a Language"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "Currently active language"
 
@@ -393,19 +407,19 @@ msgstr "It is also recommended to select a <b>Swap</b> partition."
 msgid "Modify Partitions…"
 msgstr "Modify Partitions…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr ""
 
@@ -494,7 +508,7 @@ msgstr "Continue Setting Up"
 msgid "%s has been installed"
 msgstr ""
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "Shut Down"
 
@@ -540,12 +554,12 @@ msgstr "Decrypt"
 msgid "LUKS volume was decrypted"
 msgstr "LUKS volume was decrypted"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s (%s: <b>%s</b>)"
@@ -607,6 +621,16 @@ msgstr "Default (ext4)"
 msgid "Custom value must begin with /"
 msgstr ""
 
+#~ msgid "Choose Encryption Password"
+#~ msgstr "Choose Encryption Password"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+
 #~ msgid "Ignore"
 #~ msgstr "Ignore"
 
@@ -626,9 +650,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Your device doesn't meet the recommended hardware requirements. This may "
 #~ "cause it to run slowly or freeze."
-
-#~ msgid "Set Password"
-#~ msgstr "Set Password"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

@@ -2,39 +2,35 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
-"PO-Revision-Date: 2024-10-02 18:16+0000\n"
-"Last-Translator: Italo Felipe Capasso Ballesteros <edwood.grant@gmail.com>\n"
-"Language-Team: Spanish <https://l10n.elementary.io/projects/installer/"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
+"PO-Revision-Date: 2025-11-20 21:55+0000\n"
+"Last-Translator: Italo Felipe Capasso Ballesteros <italo@gp-mail.com>\n"
+"Language-Team: Spanish <https://l10n.elementaryos.org/projects/installer/"
 "installer/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 5.11.4\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:41+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "Conéctese a una fuente de alimentación"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr "La instalación no será exitosa si el equipo se queda sin energía."
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "Instalar %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
 msgstr "se está instalando el sistema operativo"
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "Conéctese a una fuente de alimentación"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"Su equipo funciona con batería. Se recomienda conectarlo a una fuente de "
-"alimentación durante la instalación."
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -48,7 +44,7 @@ msgstr "Reinicio del modo de prueba"
 msgid "Test mode switch user"
 msgstr "Cambio de usuario del modo de prueba"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -100,23 +96,23 @@ msgstr "Su equipo puede ser demasiado lento"
 msgid "This may cause it to run slowly or freeze."
 msgstr "Esto puede causar que funcione lentamente o se bloquee."
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 msgid "Install Anyway"
 msgstr "Instalar de todos modos"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "Recomendado:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "Su dispositivo:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "Procesador:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "Memoria:"
 
@@ -143,7 +139,7 @@ msgstr "Siguiente"
 
 #: src/Views/DriversView.vala:24
 msgid "Additional Drivers"
-msgstr "Unidades de disco adicionales"
+msgstr "Controladores adicionales"
 
 #: src/Views/DriversView.vala:28
 msgid ""
@@ -187,9 +183,8 @@ msgstr ""
 "Incluir controladores propietarios de terceros al instalar. Estoy de acuerdo "
 "con sus respectivas licencias y términos de uso."
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "Atrás"
 
@@ -197,23 +192,15 @@ msgstr "Atrás"
 msgid "Erase and Install"
 msgstr "Borrar e instalar"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr "No cifrar"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 msgid "Enable Drive Encryption"
 msgstr "Activar el cifrado en la unidad"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-"Cifre la unidad de este equipo si necesita mayor protección, pero asegúrese "
-"de entender:"
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
@@ -221,15 +208,16 @@ msgstr ""
 "Los datos solo estarán protegidos de otras personas con acceso físico a este "
 "dispositivo cuando se apague."
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
 "Se solicitará la contraseña de cifrado cada vez que se encienda el "
-"dispositivo. Almacénela en un sitio seguro."
+"dispositivo. Si olvida la contraseña, <b>no podrá recuperar su información.</"
+"b>"
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
@@ -237,35 +225,42 @@ msgstr ""
 "Necesitará un teclado incorporado o USB para escribir la contraseña de "
 "cifrado cada vez que se encienda este equipo."
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+msgid "Encryption Password"
+msgstr "Contraseña de cifrado"
+
+#: src/Views/EncryptView.vala:91
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
-msgstr ""
-"Si olvida la contraseña de cifrado, <b>no podrá recuperar su información.</"
-"b> Esta es una contraseña única para este equipo, no para su cuenta de "
-"usuario."
+"A unique password for this device, not the password for your user account."
+msgstr "Una contraseña única para este equipo, no para su cuenta de usuario."
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "Elija una contraseña de cifrado"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "Confirmar contraseña"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "Elija una contraseña"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
 msgstr "Establecer contraseña de cifrado"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+msgid "Acceptable password"
+msgstr "Contraseña aceptable"
+
+#: src/Views/EncryptView.vala:206
+msgid "Good password"
+msgstr "Contraseña buena"
+
+#: src/Views/EncryptView.vala:208
+msgid "Great password"
+msgstr "Contraseña excelente"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
 msgstr "Las contraseñas no coinciden"
+
+#: src/Views/EncryptView.vala:235
+msgid "Passwords match"
+msgstr "Las contraseñas coinciden"
 
 #: src/Views/ErrorView.vala:31
 msgid "Could Not Install"
@@ -297,7 +292,7 @@ msgstr "Reinicie el dispositivo y arranque desde otra unidad"
 msgid "Details"
 msgstr "Detalles"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "Reiniciar el equipo"
 
@@ -309,35 +304,35 @@ msgstr "Probar el modo de demostración"
 msgid "Try Installing Again"
 msgstr "Intentar instalar nuevamente"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "Idioma de entrada"
+
 #: src/Views/KeyboardLayoutView.vala:32
 msgid "Select Keyboard Layout"
 msgstr "Seleccionar distribución del teclado"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "Escriba para probar la distribución"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "Mostrar distribución del teclado"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "Seleccionar"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "Idioma de entrada"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "Idiomas"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "Seleccione un idioma"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "Idioma elegido actualmente"
 
@@ -376,19 +371,19 @@ msgstr ""
 msgid "Modify Partitions…"
 msgstr "Modificar particiones…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "La partición EFI tiene el sistema de archivos incorrecto"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr "La partición EFI es demasiado pequeña"
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr "Sistema de archivos incorrecto para el directorio raíz"
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr "Sistema de archivos incorrecto para el directorio home"
 
@@ -456,7 +451,7 @@ msgid ""
 "Create, resize, or otherwise manage partitions manually. This method may "
 "lead to data loss."
 msgstr ""
-"Cree, redimensione o gestione manualmente las particiones. Este método puede "
+"Cree, redimensione o gestione particiones manualmente. Este método puede "
 "provocar la pérdida de datos."
 
 #: src/Views/TryInstallView.vala:107
@@ -472,7 +467,7 @@ msgstr "Continuar configuración"
 msgid "%s has been installed"
 msgstr "Se ha instalado %s"
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "Apagar"
 
@@ -488,7 +483,7 @@ msgid ""
 "After restarting you can set up a new user, or you can shut down now and set "
 "up a new user later."
 msgstr ""
-"Después de reiniciar, puede configurar una cuenta de usuario nueva, o puede "
+"Después de reiniciar, puede configurar una cuenta de usuario nueva. O puede "
 "apagar ahora y configurarla más tarde."
 
 #: src/Widgets/DecryptMenu.vala:66
@@ -519,12 +514,12 @@ msgstr "Descifrar"
 msgid "LUKS volume was decrypted"
 msgstr "Se descifró el volumen LUKS"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s (%s: <b>%s</b>)"
@@ -582,6 +577,23 @@ msgstr "Predeterminado (ext4)"
 msgid "Custom value must begin with /"
 msgstr "El valor personalizado debe comenzar con /"
 
+#~ msgid ""
+#~ "Encrypt this device's drive if required for added protection, but be sure "
+#~ "you understand:"
+#~ msgstr ""
+#~ "Cifre la unidad de este equipo si necesita mayor protección, pero "
+#~ "asegúrese de entender:"
+
+#~ msgid "Choose Encryption Password"
+#~ msgstr "Elija una contraseña de cifrado"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "Su equipo funciona con batería. Se recomienda conectarlo a una fuente de "
+#~ "alimentación durante la instalación."
+
 #~ msgid "Ignore"
 #~ msgstr "Ignorar"
 
@@ -610,9 +622,6 @@ msgstr "El valor personalizado debe comenzar con /"
 #~ "Parece que está instalando en una maquina virtual. Algunas partes de %s "
 #~ "pueden ejecutarse lentamente, congelarse o no funcionar correctamente en "
 #~ "una maquina virtual. Se recomienda instalar en un equipo real."
-
-#~ msgid "Set Password"
-#~ msgstr "Establecer contraseña"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

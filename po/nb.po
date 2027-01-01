@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
 "PO-Revision-Date: 2024-06-16 21:16+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://l10n.elementary.io/projects/"
@@ -15,28 +15,24 @@ msgstr ""
 "X-Generator: Weblate 5.5.5\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:41+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "Koble til en strømkilde"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr ""
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "Installer %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 #, fuzzy
 #| msgid "%s has been installed"
 msgid "operating system is being installed"
 msgstr "%s har blitt installert"
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "Koble til en strømkilde"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"Enheten din kjører på batteridrift. Det anbefales å være tilkoblet lader "
-"under installasjon."
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -50,7 +46,7 @@ msgstr "Testmodus-omstart"
 msgid "Test mode switch user"
 msgstr "Testmodus-brukerbytte"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -103,25 +99,25 @@ msgstr "Enheten din kan være for treg"
 msgid "This may cause it to run slowly or freeze."
 msgstr "Dette kan forårsake treg funksjonalitet, eller at ting stopper."
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 #, fuzzy
 #| msgid "Install %s"
 msgid "Install Anyway"
 msgstr "Installer %s"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "Anbefalt:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "Enheten din:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "Prosessor:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "Minne:"
 
@@ -195,9 +191,8 @@ msgstr ""
 "Inkluder ufrie drivere fra tredjeparter under installasjon. Jeg samtykker "
 "til respektive lisenser og bruksvilkår."
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "Tilbake"
 
@@ -205,25 +200,17 @@ msgstr "Tilbake"
 msgid "Erase and Install"
 msgstr "Slett og installer"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr "Ikke krypter"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 #, fuzzy
 #| msgid "Drive Encryption"
 msgid "Enable Drive Encryption"
 msgstr "Skru på diskkryptering"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-"Krypter denne enhetens lagring hvis det kreves for ekstra beskyttelse, men "
-"forsikre deg om at du forstår følgende:"
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
@@ -231,15 +218,19 @@ msgstr ""
 "Data vil kun bli beskyttes fra andre med fysisk tilgang til denne enheten "
 "når den slås av."
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
+#, fuzzy
+#| msgid ""
+#| "The encryption password will be required each time this device is turned "
+#| "on. Store it somewhere safe."
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
 "Krypteringspassordet kreves hver gang du skrur på denne enheten. Lagre det "
 "en trygg plass."
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
@@ -247,34 +238,59 @@ msgstr ""
 "Et innebygd- eller USB-tastatur kreves for å skrive krypteringspassordet "
 "hver gang denne enheten skrus på."
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+#, fuzzy
+#| msgid "Set Encryption Password"
+msgid "Encryption Password"
+msgstr "Sett krypteringspassord"
+
+#: src/Views/EncryptView.vala:91
+#, fuzzy
+#| msgid ""
+#| "If you forget the encryption password, <b>you will not be able to recover "
+#| "data.</b> This is a unique password for this device, not the password for "
+#| "your user account."
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
+"A unique password for this device, not the password for your user account."
 msgstr ""
 "Hvis du glemmer krypteringspassordet,<b>vil du ikke kunne gjenopprette data."
 "</b> Dette er et unikt passord for denne enheten, ikke passordet til "
 "brukerkontoen din."
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "Velg krypteringspassord"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "Bekreft passord"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "Velg passord"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
 msgstr "Sett krypteringspassord"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+#, fuzzy
+#| msgid "Set Password"
+msgid "Acceptable password"
+msgstr "Sett passord"
+
+#: src/Views/EncryptView.vala:206
+#, fuzzy
+#| msgid "Choose Password"
+msgid "Good password"
+msgstr "Velg passord"
+
+#: src/Views/EncryptView.vala:208
+#, fuzzy
+#| msgid "Set Password"
+msgid "Great password"
+msgstr "Sett passord"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
+msgstr "Passordene samsvarer ikke"
+
+#: src/Views/EncryptView.vala:235
+#, fuzzy
+#| msgid "Passwords do not match"
+msgid "Passwords match"
 msgstr "Passordene samsvarer ikke"
 
 #: src/Views/ErrorView.vala:31
@@ -306,7 +322,7 @@ msgstr "Start enheten på nytt og start opp igjen fra en annen lagringsstasjon"
 msgid "Details"
 msgstr "Detaljer"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "Start maskinen på nytt"
 
@@ -318,35 +334,35 @@ msgstr "Prøv demo-modus"
 msgid "Try Installing Again"
 msgstr "Prøv å installere igjen"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "Inndataspråk"
+
 #: src/Views/KeyboardLayoutView.vala:32
 msgid "Select Keyboard Layout"
 msgstr "Velg tastaturoppsett"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "Skriv for å teste ditt oppsett"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "Vis tastaturoppsett"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "Velg"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "Inndataspråk"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "Språk"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "Velg et språk"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "Nåværende språk"
 
@@ -387,19 +403,19 @@ msgstr "Det anbefales også å velge en partisjon til <b>sidevekslingfil</b>."
 msgid "Modify Partitions…"
 msgstr "Endre partisjoner…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "EFI-partisjon har feil filsystem"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr "EFI-partisjon for liten"
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr "Ugyldig filsystem for root"
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr "Ugyldig filsystem for home"
 
@@ -484,7 +500,7 @@ msgstr "Fortsett oppsett"
 msgid "%s has been installed"
 msgstr "%s har blitt installert"
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "Slå av"
 
@@ -529,12 +545,12 @@ msgstr "Dekrypter"
 msgid "LUKS volume was decrypted"
 msgstr "LUKS-partisjonen ble dekryptert"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s (%s: <b>%s</b>)"
@@ -593,6 +609,23 @@ msgstr "Forvalg (ext4)"
 msgid "Custom value must begin with /"
 msgstr ""
 
+#~ msgid ""
+#~ "Encrypt this device's drive if required for added protection, but be sure "
+#~ "you understand:"
+#~ msgstr ""
+#~ "Krypter denne enhetens lagring hvis det kreves for ekstra beskyttelse, "
+#~ "men forsikre deg om at du forstår følgende:"
+
+#~ msgid "Choose Encryption Password"
+#~ msgstr "Velg krypteringspassord"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "Enheten din kjører på batteridrift. Det anbefales å være tilkoblet lader "
+#~ "under installasjon."
+
 #~ msgid "Ignore"
 #~ msgstr "Ignorer"
 
@@ -621,9 +654,6 @@ msgstr ""
 #~ "Det ser ut til at du installerer i en virtuell maskin. Noen deler av %s "
 #~ "kan kjøre tregt, fryse, eller ikke fungere. Det anbefales å installere på "
 #~ "ekte maskinvare."
-
-#~ msgid "Set Password"
-#~ msgstr "Sett passord"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

@@ -23,6 +23,11 @@
     -gtk-icon-style: symbolic;
 }
 
+/*FIXME: Remove after Granite 9*/
+header {
+    margin: 0;
+}
+
 @keyframes rainbow-bg {
     from {
         background-image: linear-gradient(
@@ -122,6 +127,24 @@
             0 1px 1px alpha(black, 0.3),
             0 2px 3px alpha(@BLUEBERRY_900, 0.2);
     }
+}
+
+list.background row {
+    border-radius: 0.5em;
+    transition: background 200ms ease-in-out;
+}
+
+list.background row + row {
+    margin-top: 1em;
+}
+
+list.background row:focus {
+    background: transparent;
+    color: inherit;
+}
+
+list.background row:focus-visible {
+    background: alpha(@text_color, 0.1);
 }
 
 navigation-view-page.partition levelbar block {

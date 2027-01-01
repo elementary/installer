@@ -66,10 +66,10 @@ public class ProgressView : Adw.NavigationPage {
         terminal_button.add_css_class (Granite.STYLE_CLASS_FLAT);
 
         progressbar_label = new Gtk.Label (null) {
-            use_markup = true,
             xalign = 0
         };
-        progressbar_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        progressbar_label.add_css_class (Granite.CssClass.DIM);
+        progressbar_label.add_css_class (Granite.CssClass.NUMERIC);
 
         progressbar = new Gtk.ProgressBar () {
             hexpand = true
@@ -204,6 +204,7 @@ public class ProgressView : Adw.NavigationPage {
                     parent_disk = m.parent_disk,
                     mount_point = m.mount_point,
                     sectors = m.sectors,
+                    sector_size = m.sector_size,
                     filesystem = m.filesystem,
                     flags = m.flags
                 };
@@ -267,9 +268,11 @@ public class ProgressView : Adw.NavigationPage {
                     ///TRANSLATORS: The current step of the installer back-end
                     step_string = _("Finishing the Installation");
                     break;
+                default:
+                    break;
             }
 
-            progressbar_label.label = "<span font-features='tnum'>%s (%d%%)</span>".printf (step_string, status.percent);
+            progressbar_label.label = "%s (%d%%)".printf (step_string, status.percent);
             progressbar.fraction = fraction;
             return GLib.Source.REMOVE;
         });

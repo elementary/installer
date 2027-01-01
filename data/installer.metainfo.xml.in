@@ -2,6 +2,7 @@
 <!-- Copyright 2021 elementary, Inc. <contact@elementary.io> -->
 <component type="desktop-application">
   <id>io.elementary.installer</id>
+  <launchable type="desktop-id">io.elementary.installer.desktop</launchable>
   <translation type="gettext">io.elementary.installer</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0</project_license>
@@ -14,25 +15,25 @@
 
   <screenshots>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-language.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-language.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-keyboard.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-keyboard.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-try-install.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-try-install.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-custom.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-custom.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-encrypt.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-encrypt.png</image>
     </screenshot>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-progress.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-progress.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/installer/8.0.0/data/screenshot-success.png</image>
+      <image>https://raw.githubusercontent.com/elementary/installer/8.1.2/data/screenshot-success.png</image>
     </screenshot>
   </screenshots>
 
@@ -56,7 +57,7 @@
   <update_contact>contact_at_elementary.io</update_contact>
 
   <releases>
-    <release version="8.0.1" date="2024-09-11" urgency="medium">
+    <release version="9.0.0" date="2026-12-18" urgency="medium">
       <description>
         <p>Improvements:</p>
         <ul>
@@ -64,8 +65,77 @@
         </ul>
       </description>
       <issues>
+        <issue url="https://github.com/elementary/installer/issues/620">Installer shows incorrect partition sizes, cannot install due to perceived ESP partition size</issue>
+        <issue url="https://github.com/elementary/installer/issues/644">Can't install elementary os 6 on a 4k native ssd</issue>
+        <issue url="https://github.com/elementary/installer/issues/689">Use Wayland for installer session</issue>
+        <issue url="https://github.com/elementary/installer/issues/925">Autostart using systemd instead of gnome-session</issue>
+        <issue url="https://github.com/elementary/installer/discussions/952">Installation stuck on disk partitioning</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.3" date="2025-11-20" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/installer/pull/909">Fix a crash reported in our Discord chat</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.2" date="2025-09-01" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Improve screen reader support</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/installer/issues/879">installer crashes / blanks when detecting partitioning scheme</issue>
+        <issue url="https://github.com/elementary/installer/issues/881">Installer UI is not centered</issue>
+        <issue url="https://github.com/elementary/installer/issues/898">Installer crashes when navigating to the custom installation view</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.1" date="2024-12-12" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/installer/issues/272">Inconsistent navigation</issue>
+        <issue url="https://github.com/elementary/installer/issues/758">Installer UI is not centered</issue>
+        <issue url="https://github.com/elementary/installer/issues/848">Installer crashes when navigating to the custom installation view with a system storage with custom partition setup</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.0" date="2024-10-21" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Sort language variants alphabetically and automatically select main variant by default</li>
+          <li>Provide more feedback for invalid values when doing a custom install</li>
+          <li>Battery warning is sent as a notification instead of an infobar</li>
+          <li>Update post-install driver installation instructions</li>
+          <li>Improve screen reader support</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
         <issue url="https://github.com/elementary/installer/issues/538">Screen Reader ignores each view’s title text</issue>
         <issue url="https://github.com/elementary/installer/issues/539">Second step of VariantWidget not focused</issue>
+        <issue url="https://github.com/elementary/installer/issues/628">Port Installer to GTK4</issue>
+        <issue url="https://github.com/elementary/installer/issues/652">Use libxkbregistry</issue>
+        <issue url="https://github.com/elementary/installer/issues/692">No partitions visible when running without daemon</issue>
+        <issue url="https://github.com/elementary/installer/issues/745">Double clicking the language in first step leads to empty select list in next step</issue>
+        <issue url="https://github.com/elementary/installer/issues/775">Installer is not localized</issue>
+        <issue url="https://github.com/elementary/installer/issues/793">Clicking a partition in the custom install glitches the installer window</issue>
+        <issue url="https://github.com/elementary/installer/issues/806">Installer doesn't launch from Applications menu in Circe daily</issue>
       </issues>
     </release>
 

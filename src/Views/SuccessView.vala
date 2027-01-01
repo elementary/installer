@@ -29,17 +29,15 @@ public class SuccessView : AbstractInstallerView {
 
         var title_label = new Gtk.Label (title);
 
-        var primary_label = new Gtk.Label (_("%s has been installed").printf (Utils.get_pretty_name ())) {
-            wrap = true,
-            xalign = 0
+        var primary_label = new Granite.HeaderLabel (_("%s has been installed").printf (Utils.get_pretty_name ())) {
+            size = H3
         };
-        primary_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
 
         secondary_label = new Gtk.Label (null) {
-            use_markup = true,
             wrap = true,
             xalign = 0
         };
+        secondary_label.add_css_class (Granite.CssClass.NUMERIC);
 
         var message_grid = new Gtk.Grid () {
             row_spacing = 6,
@@ -58,7 +56,7 @@ public class SuccessView : AbstractInstallerView {
         shutdown_button.clicked.connect (Utils.shutdown);
 
         var restart_button = new Gtk.Button.with_label (_("Restart Device"));
-        restart_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        restart_button.add_css_class (Granite.CssClass.SUGGESTED);
         restart_button.clicked.connect (Utils.restart);
 
         action_box_end.append (shutdown_button);
@@ -84,13 +82,11 @@ public class SuccessView : AbstractInstallerView {
     }
 
     private void update_secondary_label () {
-        secondary_label.label = "<span font-features='tnum'>%s</span>".printf (
-            ngettext (
-                "Your device will automatically restart in %i second.",
-                "Your device will automatically restart in %i seconds.",
-                seconds_remaining
-            ).printf (seconds_remaining) + " " +
-            _("After restarting you can set up a new user, or you can shut down now and set up a new user later.")
-        );
+        secondary_label.label = ngettext (
+            "Your device will automatically restart in %i second.",
+            "Your device will automatically restart in %i seconds.",
+            seconds_remaining
+        ).printf (seconds_remaining) + " " +
+        _("After restarting you can set up a new user, or you can shut down now and set up a new user later.");
     }
 }

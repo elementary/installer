@@ -21,7 +21,7 @@ public class DescriptionRow : Gtk.Box {
             pixel_size = 24,
             valign = START
         };
-        image.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        image.add_css_class (Granite.CssClass.ACCENT);
         image.add_css_class (color);
 
         var description_label = new Gtk.Label (description) {
@@ -34,5 +34,13 @@ public class DescriptionRow : Gtk.Box {
         spacing = 12;
         append (image);
         append (description_label);
+
+        // prevent titles from being skipped
+        map.connect (() => {
+            parent.update_property (
+                Gtk.AccessibleProperty.LABEL, description,
+                -1
+            );
+        });
     }
 }

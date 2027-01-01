@@ -21,20 +21,19 @@ public class Installer.DiskBar: Gtk.Box {
     }
 
     construct {
-        var size = disk.sectors * disk.sector_size;
-
         var name_label = new Granite.HeaderLabel (disk.name) {
-            secondary_text = "%s %s".printf (disk.device_path, GLib.format_size (size))
+            // Calculate the actual size of the disk in bytes for the label
+            secondary_text = "%s %s".printf (disk.device_path, GLib.format_size (disk.sectors * disk.sector_size))
         };
 
-        var bar = new PartitionContainer (size, partitions);
+        var bar = new PartitionContainer (disk.sectors, partitions);
 
         var legend_box = new Gtk.Box (VERTICAL, 6) {
             halign = START
         };
 
         foreach (PartitionBlock partition_block in partitions) {
-            var legend = new Legend (partition_block.partition);
+            var legend = new Legend (partition_block.partition, disk.sector_size);
             legend_box.append (legend);
 
             var click_gesture = new Gtk.GestureClick ();
@@ -43,14 +42,14 @@ public class Installer.DiskBar: Gtk.Box {
             legend.add_controller (click_gesture);
         }
 
-        uint64 used = 0;
+        uint64 used_sectors = 0;
         foreach (PartitionBlock partition in partitions) {
-            used += partition.get_partition_size ();
+            used_sectors += partition.get_partition_size_in_sectors ();
         }
 
-        var unused = size - (used * 512);
-        if (size / 100 < unused) {
-            var legend = new Legend.unused (unused);
+        // If more than 1% of the disk is unused, show a legend for the unused space
+        if ((double)(disk.sectors - used_sectors) / disk.sectors > 0.01) {
+            var legend = new Legend.unused ((disk.sectors - used_sectors) * disk.sector_size);
             legend_box.append (legend);
         }
 
@@ -67,12 +66,14 @@ public class Installer.DiskBar: Gtk.Box {
 
     private class PartitionContainer : Gtk.Widget {
         public Gee.ArrayList<PartitionBlock> partitions { get; construct; }
-        public uint64 size { get; construct; }
+        public uint64 total_disk_sectors { get; construct; }
 
-        public PartitionContainer (uint64 size, Gee.ArrayList<PartitionBlock> partitions) {
+        private Gtk.ConstraintGuide guide;
+
+        public PartitionContainer (uint64 total_disk_sectors, Gee.ArrayList<PartitionBlock> partitions) {
             Object (
-                partitions: partitions,
-                size: size
+                total_disk_sectors: total_disk_sectors,
+                partitions: partitions
             );
         }
 
@@ -81,13 +82,33 @@ public class Installer.DiskBar: Gtk.Box {
         }
 
         construct {
-            uint64 used = 0;
-            var disk_sectors = size / 512;
-            foreach (var partition in partitions) {
-                double percent_requested = (double) partition.get_partition_size () / disk_sectors;
-                percent_requested = percent_requested.clamp (0.01, 0.99);
+            guide = new Gtk.ConstraintGuide () {
+                max_width = 300,
+                min_width = 300,
+                nat_width = 600
+            };
 
-                used += partition.get_partition_size ();
+            var layout_manager = ((Gtk.ConstraintLayout) get_layout_manager ());
+            layout_manager.add_guide (guide);
+
+            layout_manager.add_constraint (
+                new Gtk.Constraint (
+                    guide,
+                    HEIGHT,
+                    EQ,
+                    this,
+                    HEIGHT,
+                    1.0,
+                    0.0,
+                    Gtk.ConstraintStrength.REQUIRED
+                )
+            );
+
+            uint64 used_sectors = 0;
+            foreach (var partition in partitions) {
+                double percent_requested = (double) partition.get_partition_size_in_sectors () / total_disk_sectors;
+
+                used_sectors += partition.get_partition_size_in_sectors ();
 
                 append_partition (
                     partition,
@@ -95,22 +116,25 @@ public class Installer.DiskBar: Gtk.Box {
                 );
             }
 
-            var unused = size - (used * 512);
-            if (size / 100 < unused) {
+            // make sure if somehow used_sectors > total_disk_sectors, we clamp it to total_disk_sectors
+            used_sectors = uint64.min (used_sectors, total_disk_sectors);
+
+            // If more than 1% of the disk is unused, show a block for the unused space
+            var unused_sectors = total_disk_sectors - used_sectors;
+            if ((double) unused_sectors / total_disk_sectors > 0.01) {
                 var unused_bar = new Block ();
                 unused_bar.add_css_class ("unused");
 
-                append_partition (unused_bar, unused / size);
+                append_partition (unused_bar, (double) unused_sectors / total_disk_sectors);
             }
 
-            var layout_manager = ((Gtk.ConstraintLayout) get_layout_manager ());
             // Position last child at end
             layout_manager.add_constraint (
                 new Gtk.Constraint (
-                    get_last_child (),
+                    null,
                     END,
                     EQ,
-                    this,
+                    get_last_child (),
                     END,
                     1.0,
                     0.0,
@@ -126,6 +150,12 @@ public class Installer.DiskBar: Gtk.Box {
         }
 
         private void append_partition (Gtk.Widget widget, double percentage) {
+            // Truncate to 2 decimal places (round down), to ensure we don't go over 100% because of rounding errors.
+            // Also make sure percentage is never 0, otherwise we can assertion error:
+            // gtk_constraint_expression_new_subject: assertion failed: (!G_APPROX_VALUE (term->coefficient, 0.0, 0.001)) 
+            // Also we assume partitions.size is less than 100
+            percentage = ((int) (percentage * 100) / 100.0).clamp (0.1, 1.0 - partitions.size / 100.0);
+
             widget.set_parent (this);
 
             var layout_manager = ((Gtk.ConstraintLayout) get_layout_manager ());
@@ -136,7 +166,7 @@ public class Installer.DiskBar: Gtk.Box {
                     widget,
                     HEIGHT,
                     EQ,
-                    this,
+                    guide,
                     HEIGHT,
                     1.0,
                     0.0,
@@ -150,7 +180,7 @@ public class Installer.DiskBar: Gtk.Box {
                     widget,
                     WIDTH,
                     EQ,
-                    this,
+                    guide,
                     WIDTH,
                     percentage,
                     0,
@@ -163,10 +193,10 @@ public class Installer.DiskBar: Gtk.Box {
                 // Position at start
                 layout_manager.add_constraint (
                     new Gtk.Constraint (
-                        widget,
+                        null,
                         START,
                         EQ,
-                        this,
+                        widget,
                         START,
                         1.0,
                         0.0,
@@ -182,8 +212,8 @@ public class Installer.DiskBar: Gtk.Box {
                         EQ,
                         previous_child,
                         END,
-                        1.0,
-                        0.0,
+                        1,
+                        0,
                         Gtk.ConstraintStrength.REQUIRED
                     )
                 );
@@ -197,19 +227,20 @@ public class Installer.DiskBar: Gtk.Box {
         public string fs { get; construct; }
         public string? vg { get; construct; default = null; }
 
-        public Legend (InstallerDaemon.Partition partition) {
+        public Legend (InstallerDaemon.Partition partition, uint64 sector_size) {
             Object (
                 ppath: partition.device_path,
-                size: (partition.end_sector - partition.start_sector) * 512,
+                // Calculate the actual size of the partition in bytes for the label
+                size: (partition.end_sector - partition.start_sector) * sector_size,
                 fs: partition.filesystem.to_string (),
                 vg: partition.filesystem == LVM ? partition.current_lvm_volume_group : null
             );
         }
 
-        public Legend.unused (uint64 size) {
+        public Legend.unused (uint64 size_in_bytes) {
             Object (
                 ppath: "unused",
-                size: size,
+                size: size_in_bytes,
                 fs: "unused"
             );
         }
@@ -230,8 +261,8 @@ public class Installer.DiskBar: Gtk.Box {
             ) {
                 halign = START,
             };
-            info.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
-            info.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+            info.add_css_class (Granite.CssClass.DIM);
+            info.add_css_class (Granite.CssClass.SMALL);
             info.use_markup = true;
 
             var path = new Gtk.Label (ppath) {

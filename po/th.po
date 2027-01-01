@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
 "PO-Revision-Date: 2024-03-01 20:12+0000\n"
 "Last-Translator: Aefgh Threenine <aefgh39622@gmail.com>\n"
 "Language-Team: Thai <https://l10n.elementary.io/projects/installer/installer/"
@@ -15,25 +15,22 @@ msgstr ""
 "X-Generator: Weblate 5.0.2\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:41+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "ต่อแหล่งจ่ายไฟ"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr ""
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "ติดตั้ง %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
 msgstr ""
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "ต่อแหล่งจ่ายไฟ"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"อุปกรณ์ของคุณกำลังทำงานโดยใช้พลังงานจากแบตเตอรี่ ขอแนะนำให้เสียบปลั๊กอุปกรณ์ขณะทำการติดตั้ง"
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -47,7 +44,7 @@ msgstr "การรีบูตในโหมดทดสอบ"
 msgid "Test mode switch user"
 msgstr "การสลับผู้ใช้ในโหมดทดสอบ"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -95,23 +92,23 @@ msgstr "อุปกรณ์ของคุณอาจช้าเกินไ
 msgid "This may cause it to run slowly or freeze."
 msgstr ""
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 msgid "Install Anyway"
 msgstr ""
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "แนะนำ:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "อุปกรณ์ของคุณ:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "ตัวประมวลผล:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "หน่วยความจำ:"
 
@@ -169,9 +166,8 @@ msgid ""
 "respective licenses and terms of use."
 msgstr ""
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "ย้อนกลับ"
 
@@ -179,63 +175,73 @@ msgstr "ย้อนกลับ"
 msgid "Erase and Install"
 msgstr ""
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr ""
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 msgid "Enable Drive Encryption"
 msgstr ""
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
 msgstr ""
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
 msgstr ""
 
-#: src/Views/EncryptView.vala:87
-msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
-msgstr ""
-
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
+#: src/Views/EncryptView.vala:89
+#, fuzzy
+#| msgid "Choose Encryption Password"
+msgid "Encryption Password"
 msgstr "เลือกรหัสผ่านการเข้ารหัสลับ"
 
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:91
+msgid ""
+"A unique password for this device, not the password for your user account."
+msgstr ""
+
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "ยืนยันรหัสผ่าน"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "เลือกรหัสผ่าน"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
 msgstr ""
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+msgid "Acceptable password"
+msgstr ""
+
+#: src/Views/EncryptView.vala:206
+#, fuzzy
+#| msgid "Choose Password"
+msgid "Good password"
+msgstr "เลือกรหัสผ่าน"
+
+#: src/Views/EncryptView.vala:208
+#, fuzzy
+#| msgid "Choose Password"
+msgid "Great password"
+msgstr "เลือกรหัสผ่าน"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
+msgstr ""
+
+#: src/Views/EncryptView.vala:235
+msgid "Passwords match"
 msgstr ""
 
 #: src/Views/ErrorView.vala:31
@@ -265,7 +271,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "รีสตาร์ทอุปกรณ์"
 
@@ -277,35 +283,35 @@ msgstr "ลองโหมดสาธิต"
 msgid "Try Installing Again"
 msgstr "ลองติดตั้งอีกครั้ง"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "ภาษาป้อนข้อมูล"
+
 #: src/Views/KeyboardLayoutView.vala:32
 msgid "Select Keyboard Layout"
 msgstr ""
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "พิมพ์เพื่อทดสอบผังแป้นพิมพ์ของคุณ"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "แสดงผังแป้นพิมพ์"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "เลือก"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "ภาษาป้อนข้อมูล"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "ภาษา"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "เลือกภาษา"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "ภาษาที่ใช้งานอยู่ขณะนี้"
 
@@ -340,19 +346,19 @@ msgstr ""
 msgid "Modify Partitions…"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr ""
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr ""
 
@@ -432,7 +438,7 @@ msgstr ""
 msgid "%s has been installed"
 msgstr ""
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr ""
 
@@ -475,12 +481,12 @@ msgstr ""
 msgid "LUKS volume was decrypted"
 msgstr ""
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr ""
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr ""
@@ -538,6 +544,12 @@ msgstr ""
 #: src/Widgets/PartitionMenu.vala:261
 msgid "Custom value must begin with /"
 msgstr ""
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "อุปกรณ์ของคุณกำลังทำงานโดยใช้พลังงานจากแบตเตอรี่ ขอแนะนำให้เสียบปลั๊กอุปกรณ์ขณะทำการติดตั้ง"
 
 #~ msgid "translator-credits"
 #~ msgstr ""

@@ -68,10 +68,9 @@ public class Installer.DiskView : AbstractInstallerView {
         };
         load_spinner.start ();
 
-        var load_label = new Gtk.Label (_("Getting the current configuration…")) {
-            wrap = true
+        var load_label = new Granite.HeaderLabel (_("Getting the current configuration…")) {
+            size = H3
         };
-        load_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
 
         var load_box = new Gtk.Box (VERTICAL, 12) {
             halign = CENTER,
@@ -97,19 +96,21 @@ public class Installer.DiskView : AbstractInstallerView {
             // Make sure we can skip this view in Test Mode
             sensitive = Installer.App.test_mode
         };
-        next_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        next_button.add_css_class (Granite.CssClass.SUGGESTED);
         next_button.clicked.connect (() => next_step ());
 
         action_box_end.append (next_button);
     }
 
-    public async void load (uint64 minimum_disk_size) {
+    public async void load () {
+        uint64 minimum_disk_size;
         DiskButton[] enabled_buttons = {};
         DiskButton[] disabled_buttons = {};
 
         InstallerDaemon.DiskInfo? disks;
         try {
             disks = yield Daemon.get_default ().get_disks ();
+            minimum_disk_size = yield Daemon.get_default ().get_minimum_disk_size ();
         } catch (Error e) {
             critical ("Unable to get disks list: %s", e.message);
             load_stack.set_visible_child_name ("disk");

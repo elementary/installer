@@ -2,39 +2,35 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
-"PO-Revision-Date: 2022-12-09 22:25+0000\n"
-"Last-Translator: colindemian <colindemian@outlook.com>\n"
-"Language-Team: Chinese (Simplified) <https://l10n.elementary.io/projects/"
-"installer/installer/zh_Hans/>\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
+"PO-Revision-Date: 2025-08-14 08:55+0000\n"
+"Last-Translator: JieXu <xujie0739@qq.com>\n"
+"Language-Team: Chinese (Simplified Han script) <https://"
+"l10n.elementaryos.org/projects/installer/installer/zh_Hans/>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.14.2\n"
+"X-Generator: Weblate 5.11.4\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "接入电源"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr "安装过程中没电将导致安装失败。"
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "安装 %s"
 
-#: src/Application.vala:52
-#, fuzzy
-#| msgid "%s has been installed"
+#: src/Application.vala:76
 msgid "operating system is being installed"
-msgstr "%s 已安装"
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "接入电源"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr "您的设备当前正在使用电池，建议您在安装系统时接入外部电源。"
+msgstr "操作系统正在安装"
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -48,7 +44,7 @@ msgstr "测试模式重启"
 msgid "Test mode switch user"
 msgstr "测试模式切换用户"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -66,10 +62,8 @@ msgid "Cancel Installation"
 msgstr "取消安装"
 
 #: src/Views/CheckView.vala:48
-#, fuzzy
-#| msgid "Try Installing Again"
 msgid "Before Installing"
-msgstr "尝试重新安装"
+msgstr "安装之前"
 
 #: src/Views/CheckView.vala:55
 msgid "Pre-Release Version"
@@ -98,25 +92,23 @@ msgstr "您的设备可能会运行缓慢"
 msgid "This may cause it to run slowly or freeze."
 msgstr "这可能会导致设备运行缓慢或卡住。"
 
-#: src/Views/CheckView.vala:83
-#, fuzzy
-#| msgid "Install %s"
+#: src/Views/CheckView.vala:86
 msgid "Install Anyway"
-msgstr "安装 %s"
+msgstr "还是要安装"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "推荐配置："
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "您的设备："
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "处理器："
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "内存："
 
@@ -142,10 +134,8 @@ msgid "Next"
 msgstr "继续"
 
 #: src/Views/DriversView.vala:24
-#, fuzzy
-#| msgid "Partitioning Drive"
 msgid "Additional Drivers"
-msgstr "正在分区硬盘"
+msgstr "额外驱动程序"
 
 #: src/Views/DriversView.vala:28
 msgid ""
@@ -153,32 +143,37 @@ msgid ""
 "not function properly without additional drivers. Most devices do not "
 "require additional drivers."
 msgstr ""
+"Broadcom® Wi-Fi 适配器、NVIDIA® 显卡和一些虚拟机可能需要安装额外驱动程序才能"
+"正常运作。大部分装置不会需要额外驱动程式。"
 
 #: src/Views/DriversView.vala:35
 msgid ""
 "Proprietary drivers contain private code that can't be reviewed. Security "
 "and other updates are dependent on the driver vendor."
 msgstr ""
+"专有驱动程式包含没有人可以审核的专用代码，安全性更新和其他更新皆依赖驱动程序"
+"制造商的支持。"
 
 #: src/Views/DriversView.vala:41
 msgid "An Internet connection is required to install NVIDIA® graphics drivers."
-msgstr ""
+msgstr "需要互联网连接才能安装 NVIDIA® 显卡驱动程序。"
 
 #: src/Views/DriversView.vala:47
 msgid ""
 "Proprietary drivers can be installed later through System Settings → System, "
 "but an Internet connection will be required for all drivers."
 msgstr ""
+"专有驱动程序可以之后到「系统设置」→「系统」进行安装，但所有驱动程序在安装时都"
+"需要互联网连接。"
 
 #: src/Views/DriversView.vala:52
 msgid ""
 "Include third-party proprietary drivers when installing. I agree to their "
 "respective licenses and terms of use."
-msgstr ""
+msgstr "安装时包含第三方的专有驱动程式。我同意它们各自的许可协议与使用条款。"
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "返回"
 
@@ -186,67 +181,70 @@ msgstr "返回"
 msgid "Erase and Install"
 msgstr "抹掉并安装"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr "不加密"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 msgid "Enable Drive Encryption"
 msgstr "启用硬盘加密"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr "如需要额外保护，您可以加密这台设备的硬盘，但请务必知晓："
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
 msgstr "数据将受到保护，无法被他人以物理方式获取，但仅限于设备已关机时。"
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
-"每次启动该设备，都将需要输入解密密码。请务必在某个安全的地方保存好密码。"
+"这台设备每次开机时都将会需要输入加密密码。如果您忘记加密密码，<b>您的数据就会"
+"无法复原。</b>"
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
 msgstr "每次启动设备时需要使用内置或 USB 外接的键盘来输入解密密码。"
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+msgid "Encryption Password"
+msgstr "加密密码"
+
+#: src/Views/EncryptView.vala:91
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
-msgstr ""
-"如果您忘记了加密密码， <b>您将无法恢复数据</b>。 加密密码是针对该设备的密码，"
-"而非账户密码。"
+"A unique password for this device, not the password for your user account."
+msgstr "这是这台设备的专用密码，不是您用户账户密码。"
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "选择加密密码"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "确认密码"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "选择密码"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
 msgstr "设置加密密码"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+msgid "Acceptable password"
+msgstr "符合要求的密码"
+
+#: src/Views/EncryptView.vala:206
+msgid "Good password"
+msgstr "良好的密码"
+
+#: src/Views/EncryptView.vala:208
+msgid "Great password"
+msgstr "很棒的密码"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
 msgstr "密码不匹配"
+
+#: src/Views/EncryptView.vala:235
+msgid "Passwords match"
+msgstr "密码一致"
 
 #: src/Views/ErrorView.vala:31
 msgid "Could Not Install"
@@ -277,7 +275,7 @@ msgstr "重启设备并从其他硬盘启动"
 msgid "Details"
 msgstr "详情"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "重启设备"
 
@@ -289,53 +287,46 @@ msgstr "进入试用模式"
 msgid "Try Installing Again"
 msgstr "尝试重新安装"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "输入语言"
+
 #: src/Views/KeyboardLayoutView.vala:32
 msgid "Select Keyboard Layout"
 msgstr "选择键盘布局"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "输入以检测布局"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "显示键盘布局"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "选择"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "输入语言"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "语言"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "选择语言"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "当前激活的语言"
 
 #: src/Views/PartitioningView.vala:51
-#, fuzzy
-#| msgid "Use Partition"
 msgid "Select Partitions"
-msgstr "使用分区"
+msgstr "选择分区"
 
 #: src/Views/PartitioningView.vala:56
-#, fuzzy
-#| msgid ""
-#| "Select which partitions to use across all drives. <b>Selecting \"Format\" "
-#| "will erase ALL data on the selected partition.</b>"
 msgid ""
 "Selecting “Format” will erase <i>all</i> data on the selected partition."
-msgstr ""
-"选择您要使用的硬盘分区。<b>选择“格式化”将会抹掉选中分区内的所有数据。</b>"
+msgstr "选择「格式化」将会抹除所选分区内的<i>所有数据</i>。"
 
 #. Device is in BIOS mode, so we just require a root partition
 #: src/Views/PartitioningView.vala:65
@@ -344,15 +335,12 @@ msgstr "您需要选择至少一个 <b>根（/）</b> 分区。"
 
 #. Device is in EFI mode, so we also require a boot partition
 #: src/Views/PartitioningView.vala:69
-#, fuzzy
-#| msgid ""
-#| "You must at least select a <b>Root (/)</b> partition and a <b>Boot (/boot/"
-#| "efi)</b> partition."
 msgid ""
 "You must at least select a <b>Root (/)</b> partition and an optional <b>Boot "
 "(/boot/efi)</b> partition."
 msgstr ""
-"您需要选择至少一个 <b>根（/）</b> 分区和一个 <b>启动（/boot/efi）</b> 分区。"
+"您至少必须选择一个<b>根目录 (/)</b>所在的分区和一个<b>开机 (/boot/efi)</b> 分"
+"区。"
 
 #: src/Views/PartitioningView.vala:80
 msgid "It is also recommended to select a <b>Swap</b> partition."
@@ -362,19 +350,19 @@ msgstr "同时建议您选择一个 <b>交换（Swap）</b> 分区。"
 msgid "Modify Partitions…"
 msgstr "修改分区…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "EFI 分区文件系统有误"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr "EFI 分区空间过小"
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr "Root 文件系统不可用"
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr "主目录（Home）文件系统不可用"
 
@@ -383,10 +371,8 @@ msgid "Show log"
 msgstr "显示日志"
 
 #: src/Views/ProgressView.vala:90
-#, fuzzy
-#| msgid "Try Installing Again"
 msgid "Installing"
-msgstr "尝试重新安装"
+msgstr "安装中"
 
 #: src/Views/ProgressView.vala:95
 msgid "Hide log"
@@ -457,7 +443,7 @@ msgstr "正在进行设置"
 msgid "%s has been installed"
 msgstr "%s 已安装"
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "关机"
 
@@ -499,12 +485,12 @@ msgstr "解锁"
 msgid "LUKS volume was decrypted"
 msgstr "LUKS 卷已解锁"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s（%s: <b>%s</b>）"
@@ -560,7 +546,20 @@ msgstr "默认（ext4）"
 
 #: src/Widgets/PartitionMenu.vala:261
 msgid "Custom value must begin with /"
-msgstr ""
+msgstr "自定义值必须以 / 开头"
+
+#~ msgid ""
+#~ "Encrypt this device's drive if required for added protection, but be sure "
+#~ "you understand:"
+#~ msgstr "如需要额外保护，您可以加密这台设备的硬盘，但请务必知晓："
+
+#~ msgid "Choose Encryption Password"
+#~ msgstr "选择加密密码"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr "您的设备当前正在使用电池，建议您在安装系统时接入外部电源。"
 
 #~ msgid "System Requirements"
 #~ msgstr "系统需求"
@@ -592,9 +591,6 @@ msgstr ""
 #~ msgstr ""
 #~ "您似乎是在虚拟机中安装。 %s 的某些部分可能在虚拟机中运行缓慢、冻结或无法正"
 #~ "常运行。 建议安装在真实硬件上。"
-
-#~ msgid "Set Password"
-#~ msgstr "设置密码"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

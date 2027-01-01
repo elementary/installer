@@ -2,39 +2,36 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
-"PO-Revision-Date: 2018-10-24 00:08+0000\n"
-"Last-Translator: Fredrik B <frbo9002@gmail.com>\n"
-"Language-Team: Swedish <https://weblate.elementary.io/projects/installer/"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
+"PO-Revision-Date: 2026-10-19 08:17+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish <https://l10n.elementaryos.org/projects/installer/"
 "installer/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.0.1\n"
+"X-Generator: Weblate 2026.5\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:41+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "Anslut till en strömkälla"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr ""
+"Installationen kommer inte att lyckas om den här enheten förlorar ström."
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "Installera %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
-msgstr ""
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "Anslut till en strömkälla"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"Din enhet går på batteridrift. Vi rekommenderar att ansluta den till en "
-"strömkälla under installation."
+msgstr "operativsystemet håller på att installeras"
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -48,7 +45,7 @@ msgstr "Testläge, starta om"
 msgid "Test mode switch user"
 msgstr "Testläge, växla användare"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -66,29 +63,29 @@ msgid "Cancel Installation"
 msgstr "Avbryt installation"
 
 #: src/Views/CheckView.vala:48
-#, fuzzy
-#| msgid "Try Installing Again"
 msgid "Before Installing"
-msgstr "Testa att installera på nytt"
+msgstr "Före installation"
 
 #: src/Views/CheckView.vala:55
 msgid "Pre-Release Version"
-msgstr ""
+msgstr "Förhandsversion"
 
 #: src/Views/CheckView.vala:56
 msgid ""
 "Only install on devices dedicated for development. <b>You will not be able "
 "to upgrade to a stable release</b>."
 msgstr ""
+"Installera endast på enheter som är avsedda för utveckling. <b>Du kommer "
+"inte att kunna uppgradera till en stabil version</b>."
 
 #: src/Views/CheckView.vala:61
 msgid "Virtual Machine"
-msgstr ""
+msgstr "Virtuell maskin"
 
 #: src/Views/CheckView.vala:62
 #, c-format
 msgid "Some parts of %s may run slowly, freeze, or not function properly."
-msgstr ""
+msgstr "Vissa delar av %s kan gå långsamt, frysa eller inte fungera korrekt."
 
 #: src/Views/CheckView.vala:67
 msgid "Your Device May Be Too Slow"
@@ -96,33 +93,31 @@ msgstr "Din enhet kan vara för långsam"
 
 #: src/Views/CheckView.vala:68
 msgid "This may cause it to run slowly or freeze."
-msgstr ""
+msgstr "Detta kan leda till att den går långsamt eller fryser."
 
-#: src/Views/CheckView.vala:83
-#, fuzzy
-#| msgid "Install %s"
+#: src/Views/CheckView.vala:86
 msgid "Install Anyway"
-msgstr "Installera %s"
+msgstr "Installera ändå"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "Rekommenderat:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "Din enhet:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "Processor:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "Minne:"
 
 #: src/Views/DiskView.vala:46
 msgid "Select a Drive"
-msgstr "Välj en diskenhet"
+msgstr "Välj en enhet"
 
 #: src/Views/DiskView.vala:51
 msgid ""
@@ -135,18 +130,16 @@ msgstr ""
 
 #: src/Views/DiskView.vala:71 src/Views/PartitioningView.vala:112
 msgid "Getting the current configuration…"
-msgstr "Hämtar nuvarande konfiguration…"
+msgstr "Hämtar aktuell konfiguration…"
 
 #: src/Views/DiskView.vala:96 src/Views/PartitioningView.vala:145
 #: src/Views/TryInstallView.vala:83
 msgid "Next"
-msgstr ""
+msgstr "Nästa"
 
 #: src/Views/DriversView.vala:24
-#, fuzzy
-#| msgid "Partitioning Drive"
 msgid "Additional Drivers"
-msgstr "Partitionerar disk"
+msgstr "Ytterligare drivrutiner"
 
 #: src/Views/DriversView.vala:28
 msgid ""
@@ -154,32 +147,42 @@ msgid ""
 "not function properly without additional drivers. Most devices do not "
 "require additional drivers."
 msgstr ""
+"Broadcom® Wi-Fi-adaptrar, NVIDIA®-grafik och vissa virtuella maskiner kanske "
+"inte fungerar korrekt utan ytterligare drivrutiner. De flesta enheter kräver "
+"inga ytterligare drivrutiner."
 
 #: src/Views/DriversView.vala:35
 msgid ""
 "Proprietary drivers contain private code that can't be reviewed. Security "
 "and other updates are dependent on the driver vendor."
 msgstr ""
+"Proprietära drivrutiner innehåller privat kod som inte kan granskas. "
+"Säkerhetsuppdateringar och andra uppdateringar är beroende av "
+"drivrutinsleverantören."
 
 #: src/Views/DriversView.vala:41
 msgid "An Internet connection is required to install NVIDIA® graphics drivers."
 msgstr ""
+"En internetanslutning krävs för att installera NVIDIA®-grafikdrivrutiner."
 
 #: src/Views/DriversView.vala:47
 msgid ""
 "Proprietary drivers can be installed later through System Settings → System, "
 "but an Internet connection will be required for all drivers."
 msgstr ""
+"Proprietära drivrutiner kan installeras senare via Systeminställningar → "
+"System, men en Internetanslutning krävs för alla drivrutiner."
 
 #: src/Views/DriversView.vala:52
 msgid ""
 "Include third-party proprietary drivers when installing. I agree to their "
 "respective licenses and terms of use."
 msgstr ""
+"Inkludera proprietära drivrutiner från tredje part när du installerar. Jag "
+"samtycker till deras respektive licenser och användarvillkor."
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "Tillbaka"
 
@@ -187,125 +190,107 @@ msgstr "Tillbaka"
 msgid "Erase and Install"
 msgstr "Radera och installera"
 
-#: src/Views/EncryptView.vala:26
-#, fuzzy
-#| msgid "Don't Encrypt"
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr "Kryptera inte"
 
-#: src/Views/EncryptView.vala:50
-#, fuzzy
-#| msgid "Drive Encryption"
+#: src/Views/EncryptView.vala:53
 msgid "Enable Drive Encryption"
-msgstr "Diskenhetskryptering"
+msgstr "Aktivera diskkryptering"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-
-#: src/Views/EncryptView.vala:61
-#, fuzzy
-#| msgid ""
-#| "Encrypting this drive protects data from being read by others with "
-#| "physical access to this device."
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
 msgstr ""
-"Kryptering av den här disken förhindrar att data kan läsas av andra med "
-"fysisk tillgång till enheten."
+"Data kommer endast att skyddas från andra med fysisk tillgång till enheten "
+"när den är avstängd."
 
-#: src/Views/EncryptView.vala:67
-#, fuzzy
-#| msgid ""
-#| "The encryption password will be required each time you turn on this "
-#| "device or restart."
+#: src/Views/EncryptView.vala:64
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
-"Krypteringslösenordet kommer krävas vid varje upp- och omstart av enheten."
+"Krypteringslösenordet kommer att krävas varje gång enheten slås på. Om du "
+"glömmer det <b>kommer du inte att kunna återställa data.</b>"
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
 msgstr ""
+"Ett inbyggt tangentbord eller ett USB-tangentbord krävs för att skriva in "
+"krypteringslösenordet varje gång enheten slås på."
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+msgid "Encryption Password"
+msgstr "Lösenord för kryptering"
+
+#: src/Views/EncryptView.vala:91
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
+"A unique password for this device, not the password for your user account."
 msgstr ""
-"Om du glömmer krypteringslösenordet <b>kommer du förlora all data</b>. Det "
-"här är ett unikt lösenord för att låsa upp krypteringen på den här eneheten, "
-"inte lösenordet till ditt användarkonto."
+"Ett unikt lösenord för den här enheten, inte lösenordet för ditt "
+"användarkonto."
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "Välj krypteringslösenord"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "Bekräfta lösenord"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "Välj lösenord"
-
-#: src/Views/EncryptView.vala:168
-#, fuzzy
-#| msgid "Choose Encryption Password"
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
-msgstr "Välj krypteringslösenord"
+msgstr "Ange lösenord för kryptering"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+msgid "Acceptable password"
+msgstr "Acceptabelt lösenord"
+
+#: src/Views/EncryptView.vala:206
+msgid "Good password"
+msgstr "Bra lösenord"
+
+#: src/Views/EncryptView.vala:208
+msgid "Great password"
+msgstr "Mycket bra lösenord"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
 msgstr "Lösenorden stämmer inte överens med varandra"
+
+#: src/Views/EncryptView.vala:235
+msgid "Passwords match"
+msgstr "Lösenorden stämmer överens"
 
 #: src/Views/ErrorView.vala:31
 msgid "Could Not Install"
 msgstr "Kunde inte installera"
 
 #: src/Views/ErrorView.vala:35
-#, fuzzy, c-format
-#| msgid ""
-#| "Installing %s failed, possibly due to a hardware error. Your device may "
-#| "not restart properly. You can try the following:"
+#, c-format
 msgid ""
 "Installing %s failed, possibly due to a hardware error. The device may not "
 "restart properly. You can try the following:"
 msgstr ""
-"Installationen av %s misslyckades, möjligen på grund av ett hårdvarufel. Din "
-"enhet kanske inte kommer starta om ordentligt. Du kan testa något av "
-"följande:"
+"Installationen av %s misslyckades, möjligen på grund av ett maskinvarufel. "
+"Enheten kanske inte startar om ordentligt. Du kan försöka med följande:"
 
 #: src/Views/ErrorView.vala:45
-#, fuzzy
-#| msgid "• Try the installation again"
 msgid "Try the installation again"
-msgstr "• Testa att installera på nytt"
+msgstr "Försök att installera igen"
 
 #: src/Views/ErrorView.vala:55
-#, fuzzy
-#| msgid "• Use Demo Mode and try to manually recover"
 msgid "Use Demo Mode and try to manually recover"
-msgstr "• Använd demoläge och försök att återställa manuellt"
+msgstr "Använd demoläge och försök att återställa manuellt"
 
 #: src/Views/ErrorView.vala:64
-#, fuzzy
-#| msgid "• Restart your device to boot from another drive"
 msgid "Restart the device and boot from another drive"
-msgstr "• Starta om din enhet för att boota från en annan diskenhet"
+msgstr "Starta om enheten och starta från en annan hårddisk"
 
 #: src/Views/ErrorView.vala:69
 msgid "Details"
-msgstr ""
+msgstr "Information"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "Starta om enheten"
 
@@ -317,56 +302,47 @@ msgstr "Testa demoläge"
 msgid "Try Installing Again"
 msgstr "Testa att installera på nytt"
 
-#: src/Views/KeyboardLayoutView.vala:32
-#, fuzzy
-#| msgid "Keyboard Layout"
-msgid "Select Keyboard Layout"
-msgstr "Tangentbordsuppsättning"
-
-#: src/Views/KeyboardLayoutView.vala:40
-msgid "Type to test your layout"
-msgstr "Skriv för att kontrollera din uppsättning"
-
-#: src/Views/KeyboardLayoutView.vala:43
-msgid "Show keyboard layout"
-msgstr "Visa tangentbordsuppsättning"
-
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
-msgid "Select"
-msgstr "Välj"
-
-#: src/Views/KeyboardLayoutView.vala:110
+#: src/Views/KeyboardLayoutView.vala:30
 msgid "Input Language"
 msgstr "Inmatningsspråk"
 
-#: src/Views/LanguageView.vala:255
+#: src/Views/KeyboardLayoutView.vala:32
+msgid "Select Keyboard Layout"
+msgstr "Välj tangentbordslayout"
+
+#: src/Views/KeyboardLayoutView.vala:39
+msgid "Type to test your layout"
+msgstr "Skriv för att testa din layout"
+
+#: src/Views/KeyboardLayoutView.vala:42
+msgid "Show keyboard layout"
+msgstr "Visa tangentbordslayout"
+
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
+msgid "Select"
+msgstr "Välj"
+
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "Språk"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "Välj ett språk"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "Nuvarande aktivt språk"
 
 #: src/Views/PartitioningView.vala:51
-#, fuzzy
-#| msgid "Modify Partitions…"
 msgid "Select Partitions"
-msgstr "Ändra partitioner…"
+msgstr "Välj partitioner"
 
 #: src/Views/PartitioningView.vala:56
-#, fuzzy
-#| msgid ""
-#| "Select which partitions to use across all drives. <b>Selecting \"Format\" "
-#| "will erase ALL data on the selected partition.</b>"
 msgid ""
 "Selecting “Format” will erase <i>all</i> data on the selected partition."
 msgstr ""
-"Välj vilka partitioner som ska användas över alla diskenheter. <b>Genom att "
-"välja \"Formatera\" kommer ALL data på den valda partitionen raderas.</b>"
+"Om du väljer \"Formatera\" raderas <i>alla</i> data på den valda partitionen."
 
 #. Device is in BIOS mode, so we just require a root partition
 #: src/Views/PartitioningView.vala:65
@@ -375,56 +351,48 @@ msgstr "Du måste minst välja en <b>Rot (/)</b>-partition."
 
 #. Device is in EFI mode, so we also require a boot partition
 #: src/Views/PartitioningView.vala:69
-#, fuzzy
-#| msgid ""
-#| "You must at least select a <b>Root (/)</b> partition and a <b>Boot (/boot/"
-#| "efi)</b> partition."
 msgid ""
 "You must at least select a <b>Root (/)</b> partition and an optional <b>Boot "
 "(/boot/efi)</b> partition."
 msgstr ""
-"Du måste åtminstone välja en <b>Rot (/)</b>-partition och en <b>Boot (/boot/"
-"efi)</b>-partition."
+"Du måste minst välja en <b>rotpartition (/)</b> och kan som tillval välja en "
+"<b>uppstartspartition (/boot/efi)</b>."
 
 #: src/Views/PartitioningView.vala:80
 msgid "It is also recommended to select a <b>Swap</b> partition."
-msgstr ""
-"Det är också rekommenderat att välja en partition för <b>växlingsfil</b> "
-"(<b>Swap</b>-partition)."
+msgstr "Det är också rekommenderat att välja en <b>växling</b>-partition."
 
 #: src/Views/PartitioningView.vala:138
 msgid "Modify Partitions…"
 msgstr "Ändra partitioner…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "EFI-partition har fel filsystem"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
-msgstr ""
-
-#: src/Views/PartitioningView.vala:286
-msgid "Invalid file system for root"
-msgstr ""
+msgstr "EFI-partitionen är för liten"
 
 #: src/Views/PartitioningView.vala:288
+msgid "Invalid file system for root"
+msgstr "Ogiltigt filsystem för rot"
+
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
-msgstr ""
+msgstr "Ogiltigt filsystem för hem"
 
 #: src/Views/ProgressView.vala:64 src/Views/ProgressView.vala:99
 msgid "Show log"
-msgstr ""
+msgstr "Visa logg"
 
 #: src/Views/ProgressView.vala:90
-#, fuzzy
-#| msgid "Try Installing Again"
 msgid "Installing"
-msgstr "Testa att installera på nytt"
+msgstr "Installerar"
 
 #: src/Views/ProgressView.vala:95
 msgid "Hide log"
-msgstr ""
+msgstr "Dölj logg"
 
 #. /TRANSLATORS: The current step of the installer back-end
 #: src/Views/ProgressView.vala:224
@@ -455,44 +423,45 @@ msgid ""
 "Changes will not be saved, and data from your previous OS will be unchanged. "
 "Performance and features may not reflect the installed experience."
 msgstr ""
+"Ändringar sparas inte och data från ditt tidigare operativsystem kommer att "
+"vara oförändrade. Prestanda och funktioner kanske inte återspeglar den "
+"installerade upplevelsen."
 
 #: src/Views/TryInstallView.vala:44
-#, fuzzy
-#| msgid "Erase and Install"
 msgid "Erase Disk and Install"
-msgstr "Radera och installera"
+msgstr "Radera disk och installera"
 
 #: src/Views/TryInstallView.vala:46
 #, c-format
 msgid "Erase everything and install a fresh copy of %s."
-msgstr ""
+msgstr "Radera allt och installera en ny kopia av %s."
 
 #: src/Views/TryInstallView.vala:52
 msgid "Custom Install (Advanced)"
-msgstr ""
+msgstr "Anpassad installation (avancerad)"
 
 #: src/Views/TryInstallView.vala:54
 msgid ""
 "Create, resize, or otherwise manage partitions manually. This method may "
 "lead to data loss."
 msgstr ""
+"Skapa, ändra storlek på eller på annat sätt hantera partitioner manuellt. "
+"Denna metod kan leda till dataförlust."
 
 #: src/Views/TryInstallView.vala:107
-#, fuzzy
-#| msgid "Could Not Install"
 msgid "Custom Install"
-msgstr "Kunde inte installera"
+msgstr "Anpassad installation"
 
 #: src/Views/SuccessView.vala:28
 msgid "Continue Setting Up"
-msgstr ""
+msgstr "Fortsätt konfigurera"
 
 #: src/Views/SuccessView.vala:32
 #, c-format
 msgid "%s has been installed"
-msgstr ""
+msgstr "%s har installerats"
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "Stäng av"
 
@@ -500,68 +469,70 @@ msgstr "Stäng av"
 #, c-format
 msgid "Your device will automatically restart in %i second."
 msgid_plural "Your device will automatically restart in %i seconds."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Din enhet kommer om %i sekund att automatiskt starta om."
+msgstr[1] "Din enhet kommer om %i sekunder att automatiskt starta om."
 
 #: src/Views/SuccessView.vala:93
 msgid ""
 "After restarting you can set up a new user, or you can shut down now and set "
 "up a new user later."
 msgstr ""
+"Efter omstart kan du skapa en ny användare, eller så kan du stänga av nu och "
+"skapa en ny användare senare."
 
 #: src/Widgets/DecryptMenu.vala:66
 msgid "Decrypt This Partition"
-msgstr ""
+msgstr "Avkryptera denna partition"
 
 #: src/Widgets/DecryptMenu.vala:70
 msgid ""
 "Enter the partition's encryption password and set a device name for the "
 "decrypted partition."
 msgstr ""
+"Ange partitionens krypteringslösenord och ange ett enhetsnamn för den "
+"avkrypterade partitionen."
 
 #: src/Widgets/DecryptMenu.vala:82
 msgid "Password:"
-msgstr ""
+msgstr "Lösenord:"
 
 #: src/Widgets/DecryptMenu.vala:95
 msgid "Device name:"
-msgstr ""
+msgstr "Enhetens namn:"
 
 #: src/Widgets/DecryptMenu.vala:108
 msgid "Decrypt"
-msgstr ""
+msgstr "Avkryptera"
 
 #: src/Widgets/DecryptMenu.vala:182
 msgid "LUKS volume was decrypted"
-msgstr ""
+msgstr "LUKS-volymen har avkrypterats"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
-msgstr ""
+msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
-msgstr ""
+msgstr "%s (%s: <b>%s</b>)"
 
 #: src/Widgets/PartitionMenu.vala:56
-#, fuzzy
-#| msgid "Modify Partitions…"
 msgid "Use Partition"
-msgstr "Ändra partitioner…"
+msgstr "Använd partition"
 
 #: src/Widgets/PartitionMenu.vala:60
 msgid "Format"
-msgstr ""
+msgstr "Formatera"
 
 #: src/Widgets/PartitionMenu.vala:61
 msgid "Delete all data and set up a new file system"
-msgstr ""
+msgstr "Ta bort alla data och skapa ett nytt filsystem"
 
 #: src/Widgets/PartitionMenu.vala:64
 msgid "Use as:"
-msgstr ""
+msgstr "Använd som:"
 
 #: src/Widgets/PartitionMenu.vala:71
 msgid "Root (/)"
@@ -569,36 +540,46 @@ msgstr "Rot (/)"
 
 #: src/Widgets/PartitionMenu.vala:72
 msgid "Home (/home)"
-msgstr ""
+msgstr "Hem (/home)"
 
 #: src/Widgets/PartitionMenu.vala:73
 #, c-format
 msgid "Boot (%s)"
-msgstr ""
+msgstr "Boot (%s)"
 
 #: src/Widgets/PartitionMenu.vala:74
 msgid "Swap"
-msgstr ""
+msgstr "Växling"
 
 #: src/Widgets/PartitionMenu.vala:75
 msgid "Custom"
-msgstr ""
+msgstr "Anpassad"
 
 #: src/Widgets/PartitionMenu.vala:79
 msgid "Custom:"
-msgstr ""
+msgstr "Anpassad:"
 
 #: src/Widgets/PartitionMenu.vala:86
 msgid "Filesystem:"
-msgstr ""
+msgstr "Filsystem:"
 
 #: src/Widgets/PartitionMenu.vala:98
 msgid "Default (ext4)"
-msgstr "Förval (etx4)"
+msgstr "Standard (etx4)"
 
 #: src/Widgets/PartitionMenu.vala:261
 msgid "Custom value must begin with /"
-msgstr ""
+msgstr "Anpassat värde måste börja med /"
+
+#~ msgid "Choose Encryption Password"
+#~ msgstr "Välj krypteringslösenord"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "Din enhet går på batteridrift. Vi rekommenderar att ansluta den till en "
+#~ "strömkälla under installation."
 
 #~ msgid "Ignore"
 #~ msgstr "Ignorera"
@@ -619,9 +600,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Din enhet möter inte de rekommenderade hårdvarukraven. Detta kan leda "
 #~ "till att enheten går långsamt, eller fryser."
-
-#~ msgid "Set Password"
-#~ msgstr "Ställ in lösenord"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

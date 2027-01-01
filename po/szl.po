@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
 "PO-Revision-Date: 2022-04-20 09:24+0000\n"
 "Last-Translator: David Hewitt <davidmhewitt@gmail.com>\n"
 "Language-Team: Silesian <https://l10n.elementary.io/projects/installer/"
@@ -14,26 +14,22 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 4.4.2\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "Podłōncz do sztrōmu"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr ""
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "Instaluj %s"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
 msgstr ""
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "Podłōncz do sztrōmu"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"Twoje maszina funguje na bateryji. Na czas instalacyje nojlepij podłōnczyć "
-"jōm do sztrōmu."
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -47,7 +43,7 @@ msgstr "Resztart trybu testowego"
 msgid "Test mode switch user"
 msgstr "Przeszaltrowanie używocza trybu testowego"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -97,25 +93,25 @@ msgstr "Twoja maszina może być za pōmało"
 msgid "This may cause it to run slowly or freeze."
 msgstr ""
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 #, fuzzy
 #| msgid "Install %s"
 msgid "Install Anyway"
 msgstr "Instaluj %s"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "Rekōmandowane:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "Twoja maszina:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "Procesōr:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "Pamiyńć:"
 
@@ -176,9 +172,8 @@ msgid ""
 "respective licenses and terms of use."
 msgstr ""
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "Nazod"
 
@@ -186,25 +181,19 @@ msgstr "Nazod"
 msgid "Erase and Install"
 msgstr "Wymaż i zainstaluj"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 #, fuzzy
 #| msgid "Don't Encrypt"
 msgid "Don’t Encrypt"
 msgstr "Niy szyfruj"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 #, fuzzy
 #| msgid "Drive Encryption"
 msgid "Enable Drive Encryption"
 msgstr "Szyfrowanie napyndu"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 #, fuzzy
 #| msgid ""
 #| "Data will be protected from others with physical access to this device."
@@ -215,49 +204,78 @@ msgstr ""
 "Dane bydōm zabezpieczōne przed inkszymi ze fizycznym dostympym do tyj "
 "masziny."
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
+#, fuzzy
+#| msgid ""
+#| "The encryption password will be required each time this device is turned "
+#| "on. Store it somewhere safe."
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
 "Hasło szyfrowanio bydzie wymoganie przi kożdym włōnczyniu masziny. Trzim je "
 "kajś, kaj je bezpiecznie."
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
 msgstr ""
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+#, fuzzy
+#| msgid "Choose Encryption Password"
+msgid "Encryption Password"
+msgstr "Ôbier hasło szyfrowanio"
+
+#: src/Views/EncryptView.vala:91
+#, fuzzy
+#| msgid ""
+#| "If you forget the encryption password, <b>you will not be able to recover "
+#| "data.</b> This is a unique password for this device, not the password for "
+#| "your user account."
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
+"A unique password for this device, not the password for your user account."
 msgstr ""
 "Jeźli zapōmnisz hasła do ôdszyfrowanio, <b>niy bydzie szło ôdzyskać danych.</"
 "b> Je to unikalne hasło dlo tyj masziny, niy hasło do kōnta używocza."
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "Ôbier hasło szyfrowanio"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "Potwiyrdź hasło"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "Ôbier hasło"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 #, fuzzy
 #| msgid "Choose Encryption Password"
 msgid "Set Encryption Password"
 msgstr "Ôbier hasło szyfrowanio"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+#, fuzzy
+#| msgid "Set Password"
+msgid "Acceptable password"
+msgstr "Sztalowanie hasła"
+
+#: src/Views/EncryptView.vala:206
+#, fuzzy
+#| msgid "Choose Password"
+msgid "Good password"
+msgstr "Ôbier hasło"
+
+#: src/Views/EncryptView.vala:208
+#, fuzzy
+#| msgid "Set Password"
+msgid "Great password"
+msgstr "Sztalowanie hasła"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
+msgstr "Hasła niy sztymujōm"
+
+#: src/Views/EncryptView.vala:235
+#, fuzzy
+#| msgid "Passwords do not match"
+msgid "Passwords match"
 msgstr "Hasła niy sztymujōm"
 
 #: src/Views/ErrorView.vala:31
@@ -298,7 +316,7 @@ msgstr "• Sztartnij zaś maszina z inkszego dysku"
 msgid "Details"
 msgstr "Informacyje"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "Zresztartuj maszina"
 
@@ -310,37 +328,37 @@ msgstr "Wyprōbuj tryb dymōnstracyjny"
 msgid "Try Installing Again"
 msgstr "Sprōbuj zainstalować jeszcze roz"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "Jynzyk wchodu"
+
 #: src/Views/KeyboardLayoutView.vala:32
 #, fuzzy
 #| msgid "Keyboard Layout"
 msgid "Select Keyboard Layout"
 msgstr "Ukłod tastatury"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "Pisz, żeby przetestować ukłod"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "Pokoż ukłod tastatury"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "Ôbier"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "Jynzyk wchodu"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "Jynzyki"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "Ôbier jynzyk"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
 msgstr "Teroźnie aktywny jynzyk"
 
@@ -387,19 +405,19 @@ msgstr "Je tyż rekōmandowane ôbranie partycyje <b>Umiany (Swap)</b>."
 msgid "Modify Partitions…"
 msgstr "Modyfikacyjo partycyje…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "Partycyjo EFI posiado niynoleżny systym zbiorōw"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr "Partycyjo EFI je za mało"
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr "Niynoleżny systym zbiorōw dlo root"
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr "Niynolezny systym zbiorōw dlo home"
 
@@ -490,7 +508,7 @@ msgstr "Kōntynuuj sztalowanie"
 msgid "%s has been installed"
 msgstr ""
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "Zastow kōmputer"
 
@@ -538,12 +556,12 @@ msgstr "Ôdszyfruj"
 msgid "LUKS volume was decrypted"
 msgstr "Wolumin LUKS ôstoł ôdszyfrowany"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s (%s: <b>%s</b>)"
@@ -605,6 +623,16 @@ msgstr "Wychodny (ext4)"
 msgid "Custom value must begin with /"
 msgstr ""
 
+#~ msgid "Choose Encryption Password"
+#~ msgstr "Ôbier hasło szyfrowanio"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "Twoje maszina funguje na bateryji. Na czas instalacyje nojlepij "
+#~ "podłōnczyć jōm do sztrōmu."
+
 #~ msgid "Ignore"
 #~ msgstr "Ignoruj"
 
@@ -624,9 +652,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Twoja maszina niy społnio zalycanych wymogań sprzyntowych. Może fungować "
 #~ "za pōmału abo sie zawieszać."
-
-#~ msgid "Set Password"
-#~ msgstr "Sztalowanie hasła"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "

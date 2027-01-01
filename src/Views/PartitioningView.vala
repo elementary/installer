@@ -28,10 +28,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
     public Gee.ArrayList<Installer.Mount> mounts;
     public Gee.ArrayList<InstallerDaemon.LuksCredentials?> luks;
 
-    public static uint64 minimum_disk_size;
-
-    public PartitioningView (uint64 size) {
-        minimum_disk_size = size;
+    public PartitioningView () {
         Object (cancellable: false);
     }
 
@@ -41,7 +38,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
         EFI
     }
 
-    const uint64 REQUIRED_EFI_SECTORS = 524288;
+    const uint64 REQUIRED_ESP_SIZE = 256 * 1024 * 1024;
 
     construct {
         mounts = new Gee.ArrayList<Installer.Mount> ();
@@ -143,7 +140,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
         };
 
         next_button = new Gtk.Button.with_label (_("Next"));
-        next_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        next_button.add_css_class (Granite.CssClass.SUGGESTED);
         next_button.sensitive = false;
 
         action_box_start.append (modify_partitions_button);
@@ -181,16 +178,21 @@ public class Installer.PartitioningView : AbstractInstallerView {
     }
 
     private void open_partition_editor () {
+        var editor = "gnome-disks";
+        if (Environment.find_program_in_path (editor) == null) {
+            editor = "gparted";
+        }
+
         try {
             /*
              * FIXME: GParted provides a .desktop file, so we should use
              * GLib.AppInfo. However, we need a better way to listen to
              * partition changes if we do that.
              */
-            var gparted = new GLib.Subprocess.newv ({"gparted"}, GLib.SubprocessFlags.NONE);
-            gparted.wait ();
+            var editor_process = new GLib.Subprocess.newv ({editor}, GLib.SubprocessFlags.NONE);
+            editor_process.wait ();
         } catch (GLib.Error error) {
-            critical ("could not execute gparted");
+            critical ("could not execute partition editor %s", editor);
         }
 
         reset_view ();
@@ -218,7 +220,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
                 partition.menu = new DecryptMenu (part.device_path);
                 ((DecryptMenu) partition.menu).decrypted.connect (on_partition_decrypted);
             } else {
-                partition.menu = new PartitionMenu (part.device_path, disk.device_path, part.filesystem, lvm, this.set_mount, this.unset_mount, this.mount_is_set, partition);
+                partition.menu = new PartitionMenu (part.device_path, disk.device_path, part.filesystem, lvm, this.set_mount, this.unset_mount, this.mount_is_set, partition, disk.sector_size);
             }
 
             partitions.add (partition);
@@ -236,6 +238,8 @@ public class Installer.PartitioningView : AbstractInstallerView {
             case MSDOS:
                 break;
             case GPT:
+                break;
+            case NONE:
                 break;
         }
 
@@ -279,7 +283,7 @@ public class Installer.PartitioningView : AbstractInstallerView {
         if (mount.mount_point == "/boot/efi") {
             if (!mount.is_valid_boot_mount ()) {
                 throw new GLib.IOError.FAILED (_("EFI partition has the wrong file system"));
-            } else if (mount.sectors < REQUIRED_EFI_SECTORS) {
+            } else if ((mount.sectors * mount.sector_size) < REQUIRED_ESP_SIZE) {
                 throw new GLib.IOError.FAILED (_("EFI partition is too small"));
             }
         } else if (mount.mount_point == "/" && !mount.is_valid_root_mount ()) {
@@ -339,33 +343,209 @@ public class Installer.PartitioningView : AbstractInstallerView {
         InstallerDaemon.Disk[] physical_disks = {};
         InstallerDaemon.Disk[] logical_disks = {};
 
-        InstallerDaemon.Partition[] partitions = {};
-
-        var usage_1 = InstallerDaemon.PartitionUsage () {
-            tag = 1,
-            value = 30312
+        var partitions_0 = InstallerDaemon.Partition () {
+            device_path = "/dev/sda1",
+            filesystem = InstallerDaemon.FileSystem.NONE,
+            start_sector = 34,
+            end_sector = 32767,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
+            current_lvm_volume_group = ""
         };
 
-        partitions += InstallerDaemon.Partition () {
+        var partitions_1 = InstallerDaemon.Partition () {
+            device_path = "/dev/sda2",
+            filesystem = InstallerDaemon.FileSystem.NTFS,
+            start_sector = 32768,
+            end_sector = 3907026943,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 73486552
+            },
+            current_lvm_volume_group = ""
+        };
+
+        physical_disks += InstallerDaemon.Disk () {
+            name = "ATA ST2000DM008-2FR1",
+            device_path = "/dev/sda",
+            sectors = 3907029168,
+            sector_size = 512,
+            rotational = true,
+            removable = false,
+            partitions = {partitions_0, partitions_1}
+        };
+
+        var partitions_2 = InstallerDaemon.Partition () {
+            device_path = "/dev/sdb1",
+            filesystem = InstallerDaemon.FileSystem.NTFS,
+            start_sector = 8192,
+            end_sector = 1953524143,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 14657872
+            },
+            current_lvm_volume_group = ""
+        };
+
+        physical_disks += InstallerDaemon.Disk () {
+            name = "ATA SAMSUNG HD103SJ",
+            device_path = "/dev/sdb",
+            sectors = 1953525168,
+            sector_size = 512,
+            rotational = true,
+            removable = false,
+            partitions = {partitions_2}
+        };
+
+        var partitions_3 = InstallerDaemon.Partition () {
+            device_path = "/dev/sdc1",
+            filesystem = InstallerDaemon.FileSystem.FAT32,
+            start_sector = 4096,
+            end_sector = 542966,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 30328
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_4 = InstallerDaemon.Partition () {
+            device_path = "/dev/sdc2",
+            filesystem = InstallerDaemon.FileSystem.LVM,
+            start_sector = 542968,
+            end_sector = 1062820270,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
+            current_lvm_volume_group = "data"
+        };
+
+        physical_disks += InstallerDaemon.Disk () {
+            name = "ATA INTEL SSDSC2BX80",
+            device_path = "/dev/sdc",
+            sectors = 1562824368,
+            sector_size = 4096,
+            rotational = false,
+            removable = false,
+            partitions = {partitions_3, partitions_4}
+        };
+
+        var partitions_5 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n1p1",
+            filesystem = InstallerDaemon.FileSystem.FAT32,
+            start_sector = 2048,
+            end_sector = 1023999,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 58488
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_6 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n1p2",
+            filesystem = InstallerDaemon.FileSystem.NONE,
+            start_sector = 1024000,
+            end_sector = 1286143,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_7 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n1p3",
+            filesystem = InstallerDaemon.FileSystem.NTFS,
+            start_sector = 1286144,
+            end_sector = 1952003975,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 1624133504
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_8 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n1p4",
+            filesystem = InstallerDaemon.FileSystem.NTFS,
+            start_sector = 1952004096,
+            end_sector = 1953519615,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 1305608
+            },
+            current_lvm_volume_group = ""
+        };
+
+        physical_disks += InstallerDaemon.Disk () {
+            name = "WDC WDS100T2B0C-00PXH0",
+            device_path = "/dev/nvme0n1",
+            sectors = 1953525168,
+            sector_size = 512,
+            rotational = false,
+            removable = false,
+            partitions = {partitions_5, partitions_6, partitions_7, partitions_8}
+        };
+
+        var partitions_9 = InstallerDaemon.Partition () {
+            device_path = "/dev/dm-0",
+            filesystem = InstallerDaemon.FileSystem.EXT4,
+            start_sector = 0,
+            end_sector = 1554268160,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 136999784
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_10 = InstallerDaemon.Partition () {
+            device_path = "/dev/dm-1",
+            filesystem = InstallerDaemon.FileSystem.SWAP,
+            start_sector = 1554268161,
+            end_sector = 1562271745,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
+            current_lvm_volume_group = ""
+        };
+
+        logical_disks += InstallerDaemon.Disk () {
+            name = "LVM data",
+            device_path = "/dev/mapper/data",
+            sectors = 1562277302,
+            sector_size = 512,
+            rotational = false,
+            removable = false,
+            partitions = {partitions_9, partitions_10}
+        };
+
+        var partitions_11 = InstallerDaemon.Partition () {
             device_path = "/dev/nvme0n1p1",
             filesystem = InstallerDaemon.FileSystem.FAT32,
             start_sector = 4096,
             end_sector = 542966,
-            sectors_used = usage_1,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 30312
+            },
             current_lvm_volume_group = ""
         };
 
-        var usage_2 = InstallerDaemon.PartitionUsage () {
-            tag = 0,
-            value = 0
-        };
-
-        partitions += InstallerDaemon.Partition () {
+        var partitions_12 = InstallerDaemon.Partition () {
             device_path = "/dev/nvme0n1p2",
             filesystem = InstallerDaemon.FileSystem.LVM,
             start_sector = 542968,
             end_sector = 976769070,
-            sectors_used = usage_2,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
             current_lvm_volume_group = "data"
         };
 
@@ -376,7 +556,87 @@ public class Installer.PartitioningView : AbstractInstallerView {
             sector_size = 512,
             rotational = false,
             removable = false,
-            partitions = partitions
+            partitions = {partitions_11, partitions_12}
+        };
+
+        var partitions_13 = InstallerDaemon.Partition () {
+            device_path = "/dev/dm-0",
+            filesystem = InstallerDaemon.FileSystem.EXT4,
+            start_sector = 0,
+            end_sector = 968220672,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 534569520
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_14 = InstallerDaemon.Partition () {
+            device_path = "/dev/dm-1",
+            filesystem = InstallerDaemon.FileSystem.SWAP,
+            start_sector = 968220673,
+            end_sector = 976216065,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 0,
+                value = 0
+            },
+            current_lvm_volume_group = ""
+        };
+
+        logical_disks += InstallerDaemon.Disk () {
+            name = "LVM data",
+            device_path = "/dev/mapper/data",
+            sectors = 976226102,
+            sector_size = 512,
+            rotational = false,
+            removable = false,
+            partitions = {partitions_13, partitions_14}
+        };
+
+        var partitions_15 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n2p1",
+            filesystem = InstallerDaemon.FileSystem.FAT32,
+            start_sector = 4096,
+            end_sector = 542966,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 35376
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_16 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n2p2",
+            filesystem = InstallerDaemon.FileSystem.EXT4,
+            start_sector = 544768,
+            end_sector = 537415679,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 10641584
+            },
+            current_lvm_volume_group = ""
+        };
+
+        var partitions_17 = InstallerDaemon.Partition () {
+            device_path = "/dev/nvme0n2p3",
+            filesystem = InstallerDaemon.FileSystem.EXT4,
+            start_sector = 537415680,
+            end_sector = 1611156503,
+            sectors_used = InstallerDaemon.PartitionUsage () {
+                tag = 1,
+                value = 19087560
+            },
+            current_lvm_volume_group = ""
+        };
+
+        physical_disks += InstallerDaemon.Disk () {
+            name = "WDC PC SN5000S SDEPNSJ-1T00-1032",
+            device_path = "/dev/nvme0n2",
+            sectors = 2000409264,
+            sector_size = 512,
+            rotational = false,
+            removable = false,
+            partitions = {partitions_15, partitions_16, partitions_17}
         };
 
         return InstallerDaemon.DiskInfo () {

@@ -2,39 +2,35 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-01 17:57+0000\n"
-"PO-Revision-Date: 2024-10-02 18:16+0000\n"
+"POT-Creation-Date: 2025-11-19 19:03+0000\n"
+"PO-Revision-Date: 2025-08-17 12:55+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
-"Language-Team: Japanese <https://l10n.elementary.io/projects/installer/"
+"Language-Team: Japanese <https://l10n.elementaryos.org/projects/installer/"
 "installer/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 5.11.4\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:40+0000\n"
 
-#: src/Application.vala:44
+#: src/Application.vala:54
+msgid "Connect to a Power Source"
+msgstr "電源に接続してください"
+
+#: src/Application.vala:55
+msgid "Installation will not succeed if this device loses power."
+msgstr "デバイスの電源が落ちると、インストールは成功しません。"
+
+#: src/Application.vala:68
 #, c-format
 msgid "Install %s"
 msgstr "%s をインストール"
 
-#: src/Application.vala:52
+#: src/Application.vala:76
 msgid "operating system is being installed"
 msgstr "オペレーティングシステムをインストール中"
-
-#: src/MainWindow.vala:269
-msgid "Connect to a Power Source"
-msgstr "電源に接続してください"
-
-#: src/MainWindow.vala:270
-msgid ""
-"Your device is running on battery power. It's recommended to be plugged in "
-"while installing."
-msgstr ""
-"お使いのデバイスはバッテリーの電力で動作しています。インストール中は電源に接"
-"続することを推奨します。"
 
 #: src/Utils.vala:34
 msgid "Test mode shutdown"
@@ -48,7 +44,7 @@ msgstr "テストモードの再起動"
 msgid "Test mode switch user"
 msgstr "テストモードのユーザー切り替え"
 
-#: src/Helpers/LocaleHelper.vala:122 src/Views/KeyboardLayoutView.vala:201
+#: src/Helpers/LocaleHelper.vala:126 src/Views/KeyboardLayoutView.vala:200
 #, c-format
 msgid "%s…"
 msgstr "%s…"
@@ -100,23 +96,23 @@ msgstr "デバイスが遅すぎる可能性があります"
 msgid "This may cause it to run slowly or freeze."
 msgstr "動作が遅くなったりフリーズしたりすることがあります。"
 
-#: src/Views/CheckView.vala:83
+#: src/Views/CheckView.vala:86
 msgid "Install Anyway"
 msgstr "了解してインストール"
 
-#: src/Views/CheckView.vala:203
+#: src/Views/CheckView.vala:230
 msgid "Recommended:"
 msgstr "推奨要件:"
 
-#: src/Views/CheckView.vala:209
+#: src/Views/CheckView.vala:236
 msgid "Your Device:"
 msgstr "お使いのデバイス:"
 
-#: src/Views/CheckView.vala:215 src/Views/CheckView.vala:219
+#: src/Views/CheckView.vala:242 src/Views/CheckView.vala:246
 msgid "Processor:"
 msgstr "プロセッサー:"
 
-#: src/Views/CheckView.vala:231 src/Views/CheckView.vala:235
+#: src/Views/CheckView.vala:258 src/Views/CheckView.vala:262
 msgid "Memory:"
 msgstr "メモリー:"
 
@@ -162,8 +158,8 @@ msgid ""
 "and other updates are dependent on the driver vendor."
 msgstr ""
 "プロプライエタリードライバーには、検査不能な非公開のコードが含まれます。セ"
-"キュリティアップデートやそのほかのアップデートは、ドライバーの開発元に左右さ"
-"れます。"
+"キュリティアップデートやその他のアップデートは、ドライバーの開発元に左右され"
+"ます。"
 
 #: src/Views/DriversView.vala:41
 msgid "An Internet connection is required to install NVIDIA® graphics drivers."
@@ -188,9 +184,8 @@ msgstr ""
 "インストール時にサードパーティ製のプロプライエタリードライバーを導入します。"
 "各ライセンスおよび利用規約に合意します。"
 
-#: src/Views/DriversView.vala:75 src/Views/EncryptView.vala:143
-#: src/Views/KeyboardLayoutView.vala:55 src/Views/PartitioningView.vala:141
-#: src/Views/TryInstallView.vala:79
+#: src/Views/DriversView.vala:75 src/Views/KeyboardLayoutView.vala:54
+#: src/Views/PartitioningView.vala:141 src/Views/TryInstallView.vala:79
 msgid "Back"
 msgstr "戻る"
 
@@ -198,23 +193,15 @@ msgstr "戻る"
 msgid "Erase and Install"
 msgstr "削除してインストール"
 
-#: src/Views/EncryptView.vala:26
+#: src/Views/EncryptView.vala:27
 msgid "Don’t Encrypt"
 msgstr "暗号化しない"
 
-#: src/Views/EncryptView.vala:50
+#: src/Views/EncryptView.vala:53
 msgid "Enable Drive Encryption"
 msgstr "ドライブの暗号化を有効にする"
 
-#: src/Views/EncryptView.vala:54
-msgid ""
-"Encrypt this device's drive if required for added protection, but be sure "
-"you understand:"
-msgstr ""
-"必要であれば、ドライブを暗号化してデバイスの保護を強化できます。ただし、以下"
-"の点に注意してください。"
-
-#: src/Views/EncryptView.vala:61
+#: src/Views/EncryptView.vala:58
 msgid ""
 "Data will only be protected from others with physical access to this device "
 "when it is shut down."
@@ -222,15 +209,15 @@ msgstr ""
 "データの保護は、電源がオフの場合に、デバイスに物理的にアクセス可能な他人に対"
 "してのみ有効です。"
 
-#: src/Views/EncryptView.vala:67
+#: src/Views/EncryptView.vala:64
 msgid ""
 "The encryption password will be required each time this device is turned on. "
-"Store it somewhere safe."
+"If you forget it, <b>you will not be able to recover data.</b>"
 msgstr ""
-"このデバイスを起動する度に、暗号化パスワードが要求されます。安全な場所に保管"
-"してください。"
+"このデバイスを起動する度に、暗号化パスワードが要求されます。パスワードを忘れ"
+"ると、<b>データを復旧できなくなります。</b>"
 
-#: src/Views/EncryptView.vala:73
+#: src/Views/EncryptView.vala:70
 msgid ""
 "A built-in or USB keyboard will be required to type the encryption password "
 "each time this device is turned on."
@@ -238,34 +225,44 @@ msgstr ""
 "このデバイスを起動する度に、暗号化パスワードを入力するための内蔵または USB "
 "キーボードが必要になります。"
 
-#: src/Views/EncryptView.vala:87
+#: src/Views/EncryptView.vala:89
+msgid "Encryption Password"
+msgstr "暗号化パスワード"
+
+#: src/Views/EncryptView.vala:91
 msgid ""
-"If you forget the encryption password, <b>you will not be able to recover "
-"data.</b> This is a unique password for this device, not the password for "
-"your user account."
+"A unique password for this device, not the password for your user account."
 msgstr ""
-"暗号化パスワードを忘れた場合、<b>データは回復できません。</b>これはこのデバイ"
-"ス専用のパスワードであり、ユーザーアカウント用のパスワードではありません。"
+"このデバイスで一意のパスワードです。ユーザーアカウント用のパスワードではあり"
+"ません。"
 
-#: src/Views/EncryptView.vala:95
-msgid "Choose Encryption Password"
-msgstr "暗号化パスワードを選択"
-
-#: src/Views/EncryptView.vala:109
+#: src/Views/EncryptView.vala:106
 msgid "Confirm Password"
 msgstr "パスワードを確認"
 
-#: src/Views/EncryptView.vala:145
-msgid "Choose Password"
-msgstr "パスワードを選択"
-
-#: src/Views/EncryptView.vala:168
+#: src/Views/EncryptView.vala:129
 msgid "Set Encryption Password"
 msgstr "暗号化パスワードを設定"
 
-#: src/Views/EncryptView.vala:236
+#: src/Views/EncryptView.vala:204
+msgid "Acceptable password"
+msgstr "悪くはないパスワード"
+
+#: src/Views/EncryptView.vala:206
+msgid "Good password"
+msgstr "よいパスワード"
+
+#: src/Views/EncryptView.vala:208
+msgid "Great password"
+msgstr "強力なパスワード"
+
+#: src/Views/EncryptView.vala:229
 msgid "Passwords do not match"
 msgstr "パスワードが一致しません"
+
+#: src/Views/EncryptView.vala:235
+msgid "Passwords match"
+msgstr "パスワードが一致します"
 
 #: src/Views/ErrorView.vala:31
 msgid "Could Not Install"
@@ -296,7 +293,7 @@ msgstr "デバイスを再起動して別のドライブから起動"
 msgid "Details"
 msgstr "詳細"
 
-#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:60
+#: src/Views/ErrorView.vala:114 src/Views/SuccessView.vala:61
 msgid "Restart Device"
 msgstr "デバイスを再起動"
 
@@ -308,37 +305,37 @@ msgstr "デモモードを試す"
 msgid "Try Installing Again"
 msgstr "もう一度インストールしてみる"
 
+#: src/Views/KeyboardLayoutView.vala:30
+msgid "Input Language"
+msgstr "入力言語"
+
 #: src/Views/KeyboardLayoutView.vala:32
 msgid "Select Keyboard Layout"
 msgstr "キーボードレイアウトを選択"
 
-#: src/Views/KeyboardLayoutView.vala:40
+#: src/Views/KeyboardLayoutView.vala:39
 msgid "Type to test your layout"
 msgstr "入力してレイアウトを確認"
 
-#: src/Views/KeyboardLayoutView.vala:43
+#: src/Views/KeyboardLayoutView.vala:42
 msgid "Show keyboard layout"
 msgstr "キーボードレイアウトを表示"
 
-#: src/Views/KeyboardLayoutView.vala:59 src/Views/LanguageView.vala:112
+#: src/Views/KeyboardLayoutView.vala:58 src/Views/LanguageView.vala:104
 msgid "Select"
 msgstr "選択"
 
-#: src/Views/KeyboardLayoutView.vala:110
-msgid "Input Language"
-msgstr "入力言語"
-
-#: src/Views/LanguageView.vala:255
+#: src/Views/LanguageView.vala:67
 msgid "Languages"
 msgstr "言語"
 
-#: src/Views/LanguageView.vala:270
+#: src/Views/LanguageView.vala:272
 msgid "Select a Language"
 msgstr "言語を選択"
 
-#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:342
+#: src/Views/LanguageView.vala:295 src/Views/LanguageView.vala:355
 msgid "Currently active language"
-msgstr "現在使用可能な言語"
+msgstr "現在の選択言語"
 
 #: src/Views/PartitioningView.vala:51
 msgid "Select Partitions"
@@ -373,19 +370,19 @@ msgstr "<b>スワップ</b>パーティションも選択することを推奨�
 msgid "Modify Partitions…"
 msgstr "パーティションを修正…"
 
-#: src/Views/PartitioningView.vala:281
+#: src/Views/PartitioningView.vala:283
 msgid "EFI partition has the wrong file system"
 msgstr "EFI パーティションのファイルシステムが間違っています"
 
-#: src/Views/PartitioningView.vala:283
+#: src/Views/PartitioningView.vala:285
 msgid "EFI partition is too small"
 msgstr "EFI パーティションが小さすぎます"
 
-#: src/Views/PartitioningView.vala:286
+#: src/Views/PartitioningView.vala:288
 msgid "Invalid file system for root"
 msgstr "ルートディレクトリのファイルシステムが無効です"
 
-#: src/Views/PartitioningView.vala:288
+#: src/Views/PartitioningView.vala:290
 msgid "Invalid file system for home"
 msgstr "ホームディレクトリのファイルシステムが無効です"
 
@@ -467,7 +464,7 @@ msgstr "セットアップを続行"
 msgid "%s has been installed"
 msgstr "%s のインストールが完了しました"
 
-#: src/Views/SuccessView.vala:57
+#: src/Views/SuccessView.vala:58
 msgid "Shut Down"
 msgstr "シャットダウン"
 
@@ -513,12 +510,12 @@ msgstr "復号"
 msgid "LUKS volume was decrypted"
 msgstr "LUKS ボリュームが復号されました"
 
-#: src/Widgets/DiskBar.vala:228
+#: src/Widgets/DiskBar.vala:259
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: src/Widgets/DiskBar.vala:229
+#: src/Widgets/DiskBar.vala:260
 #, c-format
 msgid "%s (%s: <b>%s</b>)"
 msgstr "%s (%s: <b>%s</b>)"
@@ -577,6 +574,23 @@ msgid "Custom value must begin with /"
 msgstr "カスタム値は / で始める必要があります"
 
 #~ msgid ""
+#~ "Encrypt this device's drive if required for added protection, but be sure "
+#~ "you understand:"
+#~ msgstr ""
+#~ "必要であれば、ドライブを暗号化してデバイスの保護を強化できます。ただし、以"
+#~ "下の点に注意してください。"
+
+#~ msgid "Choose Encryption Password"
+#~ msgstr "暗号化パスワードを選択"
+
+#~ msgid ""
+#~ "Your device is running on battery power. It's recommended to be plugged "
+#~ "in while installing."
+#~ msgstr ""
+#~ "お使いのデバイスはバッテリーの電力で動作しています。インストール中は電源に"
+#~ "接続することを推奨します。"
+
+#~ msgid ""
 #~ "Proprietary drivers are subject to their own license terms. By "
 #~ "installing, you agree to their terms of use."
 #~ msgstr ""
@@ -618,9 +632,6 @@ msgstr "カスタム値は / で始める必要があります"
 #~ "仮想マシンにインストールしようとしているようです。仮想マシンでは、%s の一"
 #~ "部の機能の動作が遅くなったり、フリーズしたり、適切に動作しなかったりする恐"
 #~ "れがあります。実機へのインストールを推奨します。"
-
-#~ msgid "Set Password"
-#~ msgstr "パスワードを設定"
 
 #~ msgid ""
 #~ "You can install %s on this device now, or try Demo Mode without "
